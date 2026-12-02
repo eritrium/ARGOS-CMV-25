@@ -1,6 +1,6 @@
 // ===== VERSIONE DELLA PAGINA =====
 // Quando aggiorni il sito, cambia questo numero e quello in version.json (devono essere uguali)
-const VERSIONE_PAGINA = "23";
+const VERSIONE_PAGINA = "25";
 
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -525,6 +525,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const v = dataGlobale.value;
         dataEstesa.textContent = '📅 ' + (v ? formatDate(v) : 'Scegli la data');
         dataEstesa.classList.toggle('vuota', !v);
+        try { aggiornaCampiApt(); } catch (e) { /* il blocco dei campi parte dopo */ }
     }
     function impostaData(iso) { dataGlobale.value = iso; dataInput.value = iso; dataServizio.value = iso; aggiornaDataEstesa(); }
     function dataCambiata() {
@@ -831,6 +832,65 @@ document.addEventListener('DOMContentLoaded', function () {
     document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') controllaVersione();
     });
+
+
+    // ===== CAMPI APT (EXCELSIOR / NOTTE) =====
+    // I campi si decidono nel file campi.txt (una riga per campo: "NOME: SI o NO, quante barche, prime o ultime").
+    // Le barche sono quelle del gruppo APT 07-18 (esclusi EXTRA APT) della data scelta, nell'ordine del foglio.
+    const CAMPI_APT_PREDEFINITI = 'NOTTE: SI, 1 barca, ultime';   // se campi.txt non c'e'
+    const contCampiApt = document.getElementById('campiApt');
+    let tokenCampiApt = 0;
+
+    function leggiCampiApt(testo) {
+        const out = [];
+        String(testo).split(/\r?\n/).forEach(riga => {
+            riga = riga.trim();
+            if (!riga || riga[0] === '#') return;
+            const i = riga.indexOf(':');
+            if (i < 1) return;
+            const parti = riga.slice(i + 1).split(',').map(p => p.trim());
+            if (!/^(s[iì]?|on|attivo)$/i.test(parti[0] || '')) return;       // NO = campo nascosto
+            const m = /\d+/.exec(parti[1] || '');
+            out.push({
+                nome: riga.slice(0, i).trim(),
+                n: Math.max(1, m ? parseInt(m[0], 10) : 1),
+                da: /ultim/i.test(parti[2] || '') ? 'fine' : 'inizio'
+            });
+        });
+        return out;
+    }
+
+    async function aggiornaCampiApt() {
+        if (!contCampiApt) return;
+        const id = ++tokenCampiApt;
+        let testoCampi = CAMPI_APT_PREDEFINITI;
+        try {
+            const r = await fetch('campi.txt?t=' + Date.now(), { cache: 'no-store' });
+            if (r.ok) testoCampi = await r.text();
+        } catch (e) { /* si usa quello predefinito */ }
+        const campi = leggiCampiApt(testoCampi);
+        if (id !== tokenCampiApt) return;
+        if (!campi.length) { contCampiApt.innerHTML = ''; return; }
+        const data = dataGlobale.value || isoData(new Date());
+        let righe = null;
+        try { righe = await (await fetch('salute_apt.json', { cache: 'no-store' })).json(); } catch (e) { righe = null; }
+        if (id !== tokenCampiApt) return;
+        const barche = Array.isArray(righe) ? righe
+            .filter(r => r.data === data && r.servizio === 'APT' && Number(r.inizio) === 7 && Number(r.fine) === 18 && String(r.num || '').trim() !== '')
+            .map(r => String(r.num).trim()) : [];
+        const dataBreve = data.slice(8, 10) + '/' + data.slice(5, 7);
+        contCampiApt.innerHTML = campi.map(c => {
+            const scelte = !Array.isArray(righe) ? null : (c.da === 'inizio' ? barche.slice(0, c.n) : barche.slice(-c.n));
+            return '<div class="campo-apt"><div class="campo-apt-testa"><span class="campo-apt-nome">' + esc(c.nome) + '</span>'
+                + '<span class="campo-apt-data">' + dataBreve + '</span></div>'
+                + (scelte === null ? '<div class="campo-apt-vuoto">non disponibile</div>'
+                    : scelte.length ? '<div class="campo-apt-barche">' + scelte.map(b => '<span class="campo-apt-barca">' + esc(b) + '</span>').join('') + '</div>'
+                        : '<div class="campo-apt-vuoto">nessun dato</div>')
+                + '</div>';
+        }).join('');
+    }
+    aggiornaCampiApt();
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') aggiornaCampiApt(); });
 
     // ===== MAREA A VENEZIA (dati aperti del Comune di Venezia, Centro Maree) =====
     // Dati grezzi non validati, ogni 5 minuti, in ora solare (UTC+1). Valore in metri sullo zero di Punta Salute.

@@ -1,0 +1,14 @@
+# CAMPI SOTTO LA MAREA - si modifica con il Blocco note
+#
+# Ogni riga e' un campo, scritta cosi':
+#     NOME: SI o NO, quante barche, prime o ultime
+#
+#   SI / NO         = il campo si vede / il campo e' nascosto
+#   quante barche   = un numero (1, 2, 3...)
+#   prime / ultime  = le prime o le ultime barche del gruppo APT 07-18 del giorno
+#
+# Per cambiare qualcosa: modifica la riga, salva, e carica SOLO questo file su GitHub.
+# Non serve altro: l'app lo legge ogni volta che la apri.
+
+EXCELSIOR: NO, 2 barche, prime
+NOTTE: SI, 1 barca, ultime
