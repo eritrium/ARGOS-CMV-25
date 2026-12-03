@@ -1,6 +1,6 @@
 // ===== VERSIONE DELLA PAGINA =====
 // Quando aggiorni il sito, cambia questo numero e quello in version.json (devono essere uguali)
-const VERSIONE_PAGINA = "27";
+const VERSIONE_PAGINA = "28";
 
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -839,6 +839,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // Le barche sono quelle del gruppo APT 07-18 (esclusi EXTRA APT) della data scelta, nell'ordine del foglio.
     const CAMPI_APT_PREDEFINITI = 'NOTTE: SI, 1 barca, ultime';   // se campi.txt non c'e'
     const contCampiApt = document.getElementById('campiApt');
+    const elDataCampi = document.getElementById('dataCampi');
     let tokenCampiApt = 0;
 
     function leggiCampiApt(testo) {
@@ -870,19 +871,21 @@ document.addEventListener('DOMContentLoaded', function () {
         } catch (e) { /* si usa quello predefinito */ }
         const campi = leggiCampiApt(testoCampi);
         if (id !== tokenCampiApt) return;
-        if (!campi.length) { contCampiApt.innerHTML = ''; return; }
         const data = dataGlobale.value || isoData(new Date());
+        const [yy, mm, dd] = data.split('-').map(Number);
+        const giorno = new Date(yy, mm - 1, dd).toLocaleDateString('it-IT', { weekday: 'long' });
+        if (elDataCampi) {
+            elDataCampi.hidden = !campi.length;
+            elDataCampi.textContent = '📅 ' + giorno.charAt(0).toUpperCase() + giorno.slice(1) + ' ' + data.slice(8, 10) + '/' + data.slice(5, 7);
+        }
+        if (!campi.length) { contCampiApt.innerHTML = ''; return; }
         let righe = null;
         try { righe = await (await fetch('salute_apt.json', { cache: 'no-store' })).json(); } catch (e) { righe = null; }
         if (id !== tokenCampiApt) return;
         const barche = Array.isArray(righe) ? righe
             .filter(r => r.data === data && r.servizio === 'APT' && Number(r.inizio) === 7 && Number(r.fine) === 18 && String(r.num || '').trim() !== '')
             .map(r => String(r.num).trim()) : [];
-        const dataBreve = data.slice(8, 10) + '/' + data.slice(5, 7);
-        const [yy, mm, dd] = data.split('-').map(Number);
-        const giorno = new Date(yy, mm - 1, dd).toLocaleDateString('it-IT', { weekday: 'long' });
-        const intestazione = '<div class="campi-apt-data">📅 ' + giorno.charAt(0).toUpperCase() + giorno.slice(1) + ' ' + dataBreve + '</div>';
-        contCampiApt.innerHTML = intestazione + '<div class="campi-apt-lista">' + campi.map(c => {
+        contCampiApt.innerHTML = '<div class="campi-apt-lista">' + campi.map(c => {
             const scelte = !Array.isArray(righe) ? null : (c.da === 'inizio' ? barche.slice(0, c.n) : barche.slice(-c.n));
             return '<div class="campo-apt"><div class="campo-apt-testa"><span class="campo-apt-nome">' + esc(c.nome) + '</span></div>'
                 + (scelte === null ? '<div class="campo-apt-vuoto">non disponibile</div>'
