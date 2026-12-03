@@ -1,6 +1,6 @@
 // ===== VERSIONE DELLA PAGINA =====
 // Quando aggiorni il sito, cambia questo numero e quello in version.json (devono essere uguali)
-const VERSIONE_PAGINA = "26";
+const VERSIONE_PAGINA = "27";
 
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -879,15 +879,17 @@ document.addEventListener('DOMContentLoaded', function () {
             .filter(r => r.data === data && r.servizio === 'APT' && Number(r.inizio) === 7 && Number(r.fine) === 18 && String(r.num || '').trim() !== '')
             .map(r => String(r.num).trim()) : [];
         const dataBreve = data.slice(8, 10) + '/' + data.slice(5, 7);
-        contCampiApt.innerHTML = campi.map(c => {
+        const [yy, mm, dd] = data.split('-').map(Number);
+        const giorno = new Date(yy, mm - 1, dd).toLocaleDateString('it-IT', { weekday: 'long' });
+        const intestazione = '<div class="campi-apt-data">📅 ' + giorno.charAt(0).toUpperCase() + giorno.slice(1) + ' ' + dataBreve + '</div>';
+        contCampiApt.innerHTML = intestazione + '<div class="campi-apt-lista">' + campi.map(c => {
             const scelte = !Array.isArray(righe) ? null : (c.da === 'inizio' ? barche.slice(0, c.n) : barche.slice(-c.n));
-            return '<div class="campo-apt"><div class="campo-apt-testa"><span class="campo-apt-nome">' + esc(c.nome) + '</span>'
-                + '<span class="campo-apt-data">' + dataBreve + '</span></div>'
+            return '<div class="campo-apt"><div class="campo-apt-testa"><span class="campo-apt-nome">' + esc(c.nome) + '</span></div>'
                 + (scelte === null ? '<div class="campo-apt-vuoto">non disponibile</div>'
                     : scelte.length ? '<div class="campo-apt-barche">' + scelte.map(b => '<span class="campo-apt-barca">' + esc(b) + '</span>').join('') + '</div>'
                         : '<div class="campo-apt-vuoto">nessun dato</div>')
                 + '</div>';
-        }).join('');
+        }).join('') + '</div>';
     }
     aggiornaCampiApt();
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') aggiornaCampiApt(); });
