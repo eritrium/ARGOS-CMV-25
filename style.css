@@ -559,14 +559,15 @@ button#verificaTutti { margin-bottom: 10px; }
 .campi-apt { display: flex; flex-wrap: wrap; gap: 0 8px; }
 .campo-apt { flex: 1 1 140px; min-width: 0; margin-bottom: 12px; padding: 8px 12px; border-radius: 8px; background: #1e1e1e; border: 1px solid #333; border-left: 6px solid #ffd700; }
 .campo-apt[hidden] { display: none; }
-.campo-apt-testa { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.campo-apt-testa { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 8px; }
 .campo-apt-nome { font-weight: bold; font-size: .95rem; color: #ffd700; text-transform: uppercase; }
-.campo-apt-data { font-size: .75rem; color: #8a97a0; }
+.campo-apt-data { font-size: 1.1rem; font-weight: bold; color: #cfd8dc; }
 .campo-apt-barche { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 2px; }
 .campo-apt-barca { font-size: 1.9rem; font-weight: bold; color: #fff; line-height: 1.15; }
 .campo-apt-vuoto { margin-top: 4px; font-size: .9rem; color: #ffb066; }
 .chiaro .campo-apt { background: #fff; border-color: #d5dbe1; border-left-color: #b89800; }
 .chiaro .campo-apt-nome { color: #7a6200; }
-.chiaro .campo-apt-data { color: #5f6b76; }
+.chiaro .campo-apt-data { color: #333; }
 .chiaro .campo-apt-barca { color: #111; }
 .chiaro .campo-apt-vuoto { color: #b25a00; }
+@media (max-width: 380px) { .campo-apt { padding: 8px 10px; } .campo-apt-nome { font-size: .85rem; } .campo-apt-data { font-size: .95rem; } }
