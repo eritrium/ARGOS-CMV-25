@@ -71,10 +71,13 @@ header small { display: block; margin-top: 5px; font-size: .8rem; font-weight: 7
 
 /* ---------- avvisi ---------- */
 #messaggioAvviso {
-    display: none; margin-bottom: 12px; padding: 10px 14px; border-radius: 10px; text-align: center;
-    background: #d63a1f; color: #fff; font-family: var(--f); font-weight: 800; font-size: 1.05rem; line-height: 1.25;
-    box-shadow: 0 4px 0 rgba(0, 0, 0, .35); animation: pulsa 1.4s ease-in-out 3;
+    display: none; margin-bottom: 12px; padding: 14px 16px; border-radius: 10px; text-align: center;
+    background: #c8281e; color: #fff; border: 3px solid #fff;
+    font-family: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-weight: 700; font-size: 1.1rem; line-height: 1.4; letter-spacing: .01em;
+    text-wrap: balance; box-shadow: 0 4px 0 rgba(0, 0, 0, .4); animation: allerta 1.5s ease-in-out 4;
 }
+/* il lampeggio e' un alone che si allarga: il testo resta sempre ben leggibile */
+@keyframes allerta { 50% { box-shadow: 0 0 0 7px rgba(200, 40, 30, .45), 0 4px 0 rgba(0, 0, 0, .4); } }
 @keyframes pulsa { 50% { opacity: .55; } }
 #avvisoAggiornamento {
     display: none; position: fixed; z-index: 120; left: 12px; right: 12px; bottom: calc(86px + env(safe-area-inset-bottom));
