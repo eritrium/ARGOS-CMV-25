@@ -1,573 +1,277 @@
-/* --------------------------------------------------
-   RESET BASE
--------------------------------------------------- */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
+/* ==========================================================
+   CONSORZIO MOTOSCAFI - v2 "plancia"
+   Numeri di scafo su targa, tasti con rilievo, un colore per sezione
+   (ARGOS azzurro, SALUTE/APT verde, TARIFFE ambra). Stessi id e classi.
+   ========================================================== */
+:root {
+    --f: "Barlow Condensed", "Avenir Next Condensed", "Bahnschrift", "Roboto Condensed", "Arial Narrow", sans-serif;
+    --bg: #000000; --card: #121212; --card2: #1f1f1f; --line: #363636;
+    --txt: #f4f4f4; --mut: #a3a3a3;
+    --oro: #f4b400; --oro-txt: #f4b400; --alert: #ffa45c;
+    --sez: #38a8e8; --ink: #04121c;
+    --plate: #f4f4f4; --plate-ink: #0a0a0a;
+    --hard: rgba(255, 255, 255, .13);
+    --hdr-bg: #000000; --hdr-tx: #fff; --hdr-btn: rgba(255, 255, 255, .14); --hdr-line: rgba(255, 255, 255, .28); --hdr-red: #e0402f;
+    --verde-bg: #11553a;  --verde-tx: #b8f5d2;
+    --arancio-bg: #6b3a0d; --arancio-tx: #ffcb98;
+    --giallo-bg: #5e5210; --giallo-tx: #fff09a;
+    --blu-bg: #14407a;    --blu-tx: #b0d8ff;
+    --viola-bg: #46206a;  --viola-tx: #e8c6ff;
 }
+.chiaro {
+    --bg: #eceeef; --card: #ffffff; --card2: #e1e4e6; --line: #bcc3c8;
+    --txt: #111111; --mut: #555555; --oro-txt: #8a6100; --alert: #a85200;
+    --plate: #111111; --plate-ink: #f4f4f4; --hard: rgba(0, 0, 0, .25);
+    --hdr-bg: #fff; --hdr-tx: #111111; --hdr-btn: rgba(0, 0, 0, .07); --hdr-line: rgba(0, 0, 0, .2); --hdr-red: #970000;
+    --verde-bg: #c3ecd2;  --verde-tx: #0f4d2c;
+    --arancio-bg: #ffdcb0; --arancio-tx: #7a3e00;
+    --giallo-bg: #fff09a; --giallo-tx: #5d4a00;
+    --blu-bg: #bddcfa;    --blu-tx: #0d3c75;
+    --viola-bg: #e6c6f0;  --viola-tx: #4a148c;
+}
+/* il colore della sezione aperta (senza JavaScript) */
+body:has(#sezioneSaluteApt[style*="block"]) { --sez: #2dc596; }
+body:has(#sezioneTariffe[style*="block"]) { --sez: #f4b400; }
 
+/* ---------- base ---------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
 body {
-    background: #121212;
-    padding: 10px;
-    color: #e0e0e0;
+    font-family: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--txt); min-height: 100vh;
+    padding: 10px 12px calc(104px + env(safe-area-inset-bottom));
+}
+button, input, select { font-family: inherit; -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--sez); outline-offset: 2px; }
+h3, h4 { font-family: var(--f); font-size: 1.3rem; margin-bottom: 10px; color: var(--txt) !important; }
+.section-divider { height: 2px; background: var(--line); margin-bottom: 10px; }
+
+/* tasto con rilievo: si abbassa quando lo premi */
+.num-btn, .hotel-btn, .seg button, button#verificaTutti, button#condividiEntrambe, .btn-condividi,
+.mic, .hdr-btns button, .nav .tab {
+    transition: transform .08s ease, box-shadow .08s ease;
+}
+.num-btn:active, .hotel-btn:active, .seg button:active, button#verificaTutti:active,
+button#condividiEntrambe:active, .btn-condividi:active, .mic:active {
+    transform: translateY(3px); box-shadow: 0 1px 0 var(--hard) !important;
 }
 
-/* --------------------------------------------------
-   HEADER
--------------------------------------------------- */
+/* ---------- intestazione ---------- */
 header {
-    background: linear-gradient(180deg, #123a63, #0b2a4a);
-    border-bottom: 6px solid #ffd700;
-    color: #ffd700;
-    text-align: center;
-    padding: 18px 0;
-    font-size: 1.6rem;
-    font-weight: bold;
-    border-radius: 8px;
-    margin-bottom: 20px;
-    border-top: 1px solid #2d5a73;
-    letter-spacing: 2px;
+    position: relative; margin: -10px -12px 14px; text-align: center; color: var(--hdr-tx); background: var(--hdr-bg);
+    padding: calc(8px + env(safe-area-inset-top)) 14px 20px; box-shadow: 0 4px 0 var(--hard);
 }
-
-/* --------------------------------------------------
-   AVVISO ROSSO LAMPEGGIANTE
--------------------------------------------------- */
-#messaggioAvviso {
-    display: none;
-    background-color: #8b0000;
-    color: #ffffff;
-    font-weight: bold;
-    font-size: 16px;
-    padding: 10px;
-    text-align: center;
-    border: 3px solid #ff4d4d;
-    margin-bottom: 20px;
-    animation: lampeggia 1s 4;
-}
-
-@keyframes lampeggia {
-    0% { opacity: 1; }
-    50% { opacity: 0.4; }
-    100% { opacity: 1; }
-}
-
-/* --------------------------------------------------
-   TITOLI SEZIONI E TESTI TARIFFE
--------------------------------------------------- */
-h3, h4 {
-    font-size: 1.3rem;
-    margin-bottom: 10px;
-    color: #ffffff !important;
-}
-
-.section-divider {
-    width: 100%;
-    height: 2px;
-    background: #333333;
-    margin-bottom: 10px;
-}
-
-/* --------------------------------------------------
-   BOTTONI ACCORDION
--------------------------------------------------- */
-.accordion-button {
-    width: 100%;
-    padding: 14px;
-    font-size: 1.2rem;
-    border: none;
-    border-radius: 10px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-bottom: 8px;
-    transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.1s ease;
-    opacity: 0.95;
-}
-
-.accordion-button:active {
-    transform: scale(0.98);
-    box-shadow: 0 0 4px rgba(0,0,0,0.5);
-    opacity: 1;
-}
-
-.btn-argos {
-    background-color: #1a3a4b;
-    color: #aae0ff;
-    border: 1px solid #2d5a73;
-}
-
-.btn-salute {
-    background-color: #1b3b32;
-    color: #a3ebd9;
-    border: 1px solid #2d5c4f;
-}
-
-.btn-tariffe {
-    background-color: #4a341b;
-    color: #ffd29d;
-    border: 1px solid #6e4e2b;
-}
-
-/* --------------------------------------------------
-   SEZIONI ACCORDION
--------------------------------------------------- */
-.accordion-section {
-    display: none;
-    margin-bottom: 15px;
-}
-
-.section-box {
-    background: #1e1e1e;
-    padding: 15px;
-    border-radius: 10px;
-    margin-top: 5px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-    border: 1px solid #2a2a2a;
-}
-
-/* --------------------------------------------------
-   SELECT E INPUT
--------------------------------------------------- */
-select, input[type="date"], input#filtroMotoscafo, input#filtroHotel {
-    width: 100%;
-    padding: 14px;
-    font-size: 1.1rem;
-    border-radius: 8px;
-    border: 1px solid #444;
-    background: #2a2a2a;
-    color: #ffffff;
-    margin-bottom: 10px;
-    color-scheme: dark;
-}
-
-select option {
-    background-color: #2a2a2a;
-    color: #ffffff;
-}
-
-/* --------------------------------------------------
-   BOTTONI AZIONE INTERNI
--------------------------------------------------- */
-button#verificaMotoscafo,
-button#verificaServizio,
-button#verificaTariffe {
-    width: 100%;
-    padding: 14px;
-    font-size: 1.2rem;
-    border: none;
-    border-radius: 8px;
-    background: #0056b3;
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
-    margin-top: 5px;
-}
-
-button#verificaMotoscafo:active,
-button#verificaServizio:active,
-button#verificaTariffe:active {
-    background: #003d80;
-}
-
-/* --------------------------------------------------
-   OUTPUT TESTUALE E MESSAGGI D'ERRORE
--------------------------------------------------- */
-#outputMotoscafo,
-#outputServizio,
-#risultatiTariffe {
-    margin-top: 10px;
-    font-size: 1.1rem;
-    color: #ffffff;
-}
-
-.msg-errore {
-    color: #ff6b6b !important;
-    font-weight: bold;
-    margin-top: 10px;
-}
-
-/* --------------------------------------------------
-   TABELLA RISULTATI GENERICA
--------------------------------------------------- */
-.table-wrapper {
-    background: #1e1e1e;
-    padding: 15px;
-    border-radius: 10px;
-    margin-top: 15px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-    border: 1px solid #2a2a2a;
-}
-
-.data-title {
-    text-align: center;
-    font-size: 1.3rem;
-    margin-bottom: 12px;
-    font-weight: bold;
-    color: #ffffff;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 10px;
-}
-
-th {
-    background: #2d2d2d;
-    color: #ffffff !important;
-    padding: 10px;
-    font-size: 1.1rem;
-    border-bottom: 2px solid #555;
-}
-
-td {
-    padding: 10px;
-    font-size: 1.1rem;
-    text-align: center;
-    border-bottom: 1px solid #333;
-    color: #ffffff !important;
-}
-
-/* --------------------------------------------------
-   STILI DEDICATI ALLE TARIFFE (DARK MODE)
--------------------------------------------------- */
-.riga-pari td {
-    background-color: #282828 !important;
-    color: #ffffff !important;
-}
-
-.riga-dispari td {
-    background-color: #1e1e1e !important;
-    color: #ffffff !important;
-}
-
-.riga-supplemento-titolo td {
-    background-color: #000000 !important;
-    color: #ffd700 !important; /* Testo oro in evidenza per i titoli dei supplementi */
-    font-weight: bold;
-    font-size: 1.15rem;
-    border-bottom: 2px solid #ffd700;
-}
-
-/* --------------------------------------------------
-   COLORI TURNI (Versione Dark)
--------------------------------------------------- */
-.verde td, td.verde {
-    background: #1e3a1e !important;
-    color: #b3e6b3 !important;
-}
-
-.arancio td, td.arancio {
-    background: #4a2e18 !important;
-    color: #ffc299 !important;
-}
-
-.giallo td, td.giallo {
-    background: #4a4418 !important;
-    color: #ffff99 !important;
-}
-
-.blu td, td.blu {
-    background: #182e4a !important;
-    color: #99ccff !important;
-}
-
-.viola td, td.viola {
-    background: #3b184a !important;
-    color: #e0b3ff !important;
-}
-
-/* --------------------------------------------------
-   RESPONSIVE (TABLET)
--------------------------------------------------- */
-@media (min-width: 600px) {
-    body {
-        padding: 20px;
-    }
-
-    header {
-        font-size: 2rem;
-    }
-
-    .accordion-button {
-        font-size: 1.3rem;
-    }
-}
-
-/* --------------------------------------------------
-   AVVISO AGGIORNAMENTO E FOOTER
--------------------------------------------------- */
-#avvisoAggiornamento {
-    display: none;
-    background: #ffd700;
-    color: #000000;
-    font-weight: bold;
-    font-size: 1.1rem;
-    text-align: center;
-    padding: 14px;
-    border-radius: 8px;
-    margin-bottom: 15px;
-    cursor: pointer;
-}
-
-footer {
-    text-align: center;
-    color: #888888;
-    font-size: 0.9rem;
-    margin-top: 20px;
-    padding-bottom: 10px;
-}
-
-/* Colonna note (EXCELSIOR, GUARDIA LONDRA, ...) */
-td.nota-cella {
-    font-weight: bold;
-    text-align: left;
-}
-
-/* --------------------------------------------------
-   NOVITA' GRAFICHE
--------------------------------------------------- */
-header::after {
-    content: "VENEZIA";
-    display: block;
-    font-size: 0.7rem;
-    letter-spacing: 6px;
-    color: #aae0ff;
-    margin-top: 4px;
-}
-
-.accordion-button::after { content: " \25BC"; font-size: 0.8em; }
-.accordion-button.aperto::after { content: " \25B2"; }
-
-.table-wrapper tbody td { padding: 13px 10px; }
-.table-wrapper tbody td:first-child { font-weight: bold; font-size: 1.4rem; }
-
-button#verificaTutti, button#condividiEntrambe, .btn-condividi {
-    width: 100%;
-    padding: 14px;
-    font-size: 1.1rem;
-    border: 1px solid #2d5a73;
-    border-radius: 8px;
-    background: #1a3a4b;
-    color: #aae0ff;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 8px;
-}
-.btn-condividi, button#condividiEntrambe { background: #1b3b32; color: #a3ebd9; border-color: #2d5c4f; }
-
-.conteggio { text-align: center; font-weight: bold; margin: 6px 0; color: #ffd700; }
-.legenda { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 8px 0; }
-.chip { padding: 4px 10px; border-radius: 12px; font-size: 0.85rem; font-weight: bold; }
-.chip.verde { background: #1e3a1e; color: #b3e6b3; }
-.chip.arancio { background: #4a2e18; color: #ffc299; }
-.chip.giallo { background: #4a4418; color: #ffff99; }
-.chip.blu { background: #182e4a; color: #99ccff; }
-.chip.viola { background: #3b184a; color: #e0b3ff; }
-.chip-nota { background: #ffd700; color: #000; padding: 3px 9px; border-radius: 10px; font-size: 0.85rem; }
-
-/* --------------------------------------------------
-   SELEZIONE RAPIDA (un tocco)
--------------------------------------------------- */
-#motoscafo { display: none; }
-
-.griglia-num { display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); gap: 8px; margin: 10px 0; }
-.num-btn { padding: 15px 0; font-size: 1.15rem; font-weight: bold; border-radius: 8px; border: 1px solid #2d5a73;
-    background: #1a3a4b; color: #aae0ff; cursor: pointer; }
-.num-btn.attivo, .seg button.attivo, button#verificaTutti.attivo { background: #ffd700; color: #000; border-color: #ffd700; }
-
-.seg { display: flex; gap: 8px; margin: 8px 0; }
-.seg button { flex: 1; padding: 18px 4px; font-size: 1.15rem; font-weight: bold; border-radius: 8px;
-    border: 1px solid #2d5c4f; background: #1b3b32; color: #a3ebd9; cursor: pointer; }
-
-.risultato { text-align: center; background: #1e1e1e; border: 1px solid #2a2a2a; border-radius: 10px; padding: 18px; margin-top: 12px; }
-.risultato .rn { font-size: 1.6rem; font-weight: bold; color: #ffd700; }
-.risultato .rd { margin: 6px 0 10px; color: #cfd8dc; }
-.risultato .rt { font-size: 2rem; font-weight: bold; color: #fff; }
-
-/* --------------------------------------------------
-   TARIFFE: bottoni hotel
--------------------------------------------------- */
-#hotelSelect { display: none; }
-.hotel-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0; }
-@media (min-width: 600px) { .hotel-grid { grid-template-columns: repeat(3, 1fr); } }
-.hotel-btn { padding: 15px 6px; font-size: 1rem; font-weight: bold; border-radius: 8px; border: 1px solid #6e4e2b;
-    background: #4a341b; color: #ffd29d; cursor: pointer; }
-.hotel-btn.attivo { background: #ffd700; color: #000; border-color: #ffd700; }
-.suppl { background: #1a1a1a; border: 1px solid #333; border-radius: 10px; padding: 8px; margin-bottom: 12px; text-align: center; }
-.suppl-t { color: #9aa; font-size: .8rem; letter-spacing: 2px; margin-bottom: 4px; }
-.suppl span { display: inline-block; background: #2d2d2d; border: 1px solid #444; border-radius: 12px; padding: 6px 10px; margin: 3px; font-size: .95rem; }
-.suppl b { color: #ffd700; }
-td.imp { font-size: 1.5rem; font-weight: bold; color: #ffd700 !important; }
-tr.senza-prezzo td { opacity: .45; }
-
-/* --------------------------------------------------
-   RICERCA VOCALE
--------------------------------------------------- */
-.cerca { display: flex; gap: 8px; align-items: flex-start; }
-.cerca input { flex: 1; min-width: 0; }
-.mic { width: 58px; height: 52px; font-size: 1.5rem; border-radius: 8px; border: 1px solid #444; background: #2a2a2a; cursor: pointer; }
-.mic.ascolta { background: #8b0000; border-color: #ff4d4d; animation: lampeggia 1s infinite; }
-
-.hint-voce { color: #8a8f94; font-size: .85rem; margin: -2px 0 8px; }
-
-/* ==================================================
-   STRUTTURA: barra strumenti, data unica, schede in basso
-================================================== */
-body { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
-.barra { display: flex; justify-content: flex-end; gap: 8px; margin: -8px 0 10px; }
-.barra button { padding: 8px 12px; font-size: .9rem; font-weight: bold; border-radius: 8px; border: 1px solid #444; background: #2a2a2a; color: #e0e0e0; cursor: pointer; }
-.datebar { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-.datebar label { font-weight: bold; color: #ffd700; font-size: 1.05rem; }
-.datebar input { width: 100%; margin-bottom: 0; }
-.data-estesa { text-align: center; font-weight: bold; font-size: 1.1rem; color: #fff; }
-.data-estesa.vuota { color: #ffb066; font-weight: normal; font-size: .95rem; }
-.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; gap: 6px;
-    padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); background: #0b2a4a; border-top: 3px solid #ffd700; }
-.nav .tab { flex: 1; padding: 16px 2px; font-size: 1rem; font-weight: bold; border-radius: 8px; cursor: pointer; }
-.nav .tab.aperto { outline: 3px solid #ffd700; outline-offset: -3px; }
-.mic-largo { width: 100%; height: auto; padding: 14px 8px; font-size: 1rem; color: #cfd8dc; margin-bottom: 10px; }
-.vuoto { color: #ffb3b3; background: #2a1a1a; border: 1px solid #5a2a2a; border-radius: 8px; padding: 12px; margin-top: 10px; text-align: center; }
-.prossimi { margin-top: 14px; background: #1e1e1e; border: 1px solid #2a2a2a; border-radius: 10px; padding: 10px; }
-.prossimi .pt { text-align: center; color: #9aa; font-size: .8rem; letter-spacing: 2px; margin-bottom: 4px; }
-.prossimi td { padding: 9px 8px; }
-.prossimi td:first-child { text-align: left; color: #cfd8dc !important; text-transform: capitalize; }
-.prossimi td:last-child { font-weight: bold; }
-
-/* ==================================================
-   TEMA CHIARO (per il sole)
-================================================== */
-.chiaro body { background: #f2f4f7; color: #1a1a1a; }
-.chiaro .barra button { background: #fff; color: #111; border-color: #9aa5b1; }
-.chiaro h3, .chiaro h4 { color: #111 !important; }
-.chiaro .section-divider { background: #cfd6dd; }
-.chiaro .section-box, .chiaro .table-wrapper, .chiaro .risultato, .chiaro .suppl, .chiaro .prossimi { background: #fff; border-color: #d5dbe1; }
-.chiaro select, .chiaro input[type="date"], .chiaro input[type="text"] { background: #fff; color: #111; border-color: #9aa5b1; color-scheme: light; }
-.chiaro #outputMotoscafo, .chiaro #outputServizio, .chiaro #risultatiTariffe, .chiaro .data-title, .chiaro .risultato .rt { color: #111; }
-.chiaro .risultato .rn, .chiaro .conteggio, .chiaro .suppl b, .chiaro td.imp { color: #8a6d00 !important; }
-.chiaro .risultato .rd, .chiaro .prossimi td:first-child, .chiaro .hint, .chiaro .hint-voce, .chiaro footer { color: #444 !important; }
-.chiaro th { background: #dfe5ea; color: #111 !important; border-bottom-color: #9aa5b1; }
-.chiaro td { color: #111 !important; border-bottom-color: #d5dbe1; }
-.chiaro .riga-pari td { background: #fff !important; color: #111 !important; }
-.chiaro .riga-dispari td { background: #eef1f4 !important; color: #111 !important; }
-.chiaro .verde td, .chiaro td.verde, .chiaro .chip.verde { background: #c8e6c9 !important; color: #1b5e20 !important; }
-.chiaro .arancio td, .chiaro td.arancio, .chiaro .chip.arancio { background: #ffe0b2 !important; color: #7a3e00 !important; }
-.chiaro .giallo td, .chiaro td.giallo, .chiaro .chip.giallo { background: #fff59d !important; color: #5d4a00 !important; }
-.chiaro .blu td, .chiaro td.blu, .chiaro .chip.blu { background: #bbdefb !important; color: #0d3c75 !important; }
-.chiaro .viola td, .chiaro td.viola, .chiaro .chip.viola { background: #e1bee7 !important; color: #4a148c !important; }
-.chiaro .suppl span { background: #eef1f4; border-color: #c3ccd5; color: #111; }
-.chiaro .num-btn, .chiaro button#verificaTutti { background: #dbeafe; color: #0b3a66; border-color: #93b4d8; }
-.chiaro .hotel-btn { background: #ffe8c7; color: #5d3a00; border-color: #d6b27a; }
-.chiaro .seg button, .chiaro .btn-condividi, .chiaro button#condividiEntrambe { background: #d8f0e6; color: #0f4d39; border-color: #8cc7ae; }
-.chiaro .num-btn.attivo, .chiaro .hotel-btn.attivo, .chiaro .seg button.attivo, .chiaro button#verificaTutti.attivo { background: #ffd700; color: #000; border-color: #b89800; }
-.chiaro .mic { background: #fff; border-color: #9aa5b1; color: #111; }
-.chiaro .vuoto { background: #fdecea; color: #8a1f17; border-color: #f0b6b0; }
-
-.chiaro .datebar label { color: #8a6d00; }
-.chiaro .data-estesa { color: #111; }
-.chiaro .data-estesa.vuota { color: #b25a00; }
-
-/* ==================================================
-   IMPAGINAZIONE COMPATTA (telefono)
-================================================== */
-header { padding: 10px 0 8px; font-size: 1.3rem; margin-bottom: 10px; border-bottom-width: 5px; letter-spacing: 1px; }
-header .tit { display: block; }
-header small { display: block; font-size: .72rem; font-weight: normal; letter-spacing: 3px; color: #aae0ff; margin-top: 2px; }
-header::after { content: none; }
-@media (min-width: 600px) { header { font-size: 1.6rem; } }
-#messaggioAvviso { font-size: 14px; padding: 6px 8px; margin-bottom: 10px; border-width: 2px; }
-.datebar { flex-direction: row; align-items: stretch; gap: 8px; margin-bottom: 10px; }
-.datepick { position: relative; flex: 1; min-width: 0; }
-.datepick .data-estesa { display: block; padding: 16px 10px; border-radius: 8px; border: 1px solid #444; background: #2a2a2a;
-    text-align: center; font-weight: bold; font-size: 1.1rem; color: #fff; }
-.datepick .data-estesa.vuota { color: #ffd700; font-weight: bold; font-size: 1.1rem; }
-.datepick input { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; margin: 0; padding: 0; border: 0; font-size: 16px; }
-.datebar button { width: 50px; padding: 0; font-size: 1.1rem; font-weight: bold; border-radius: 8px; border: 1px solid #444;
-    background: #2a2a2a; color: #e0e0e0; cursor: pointer; }
-.section-box { padding-top: 14px; }
-button#verificaTutti { margin-bottom: 10px; }
-.chiaro .datepick .data-estesa { background: #fff; color: #111; border-color: #9aa5b1; }
-.chiaro .datepick .data-estesa.vuota { color: #8a6d00; }
-.chiaro .datebar button { background: #fff; color: #111; border-color: #9aa5b1; }
-
-/* Pulsanti installa / testo / tema nell'intestazione */
-.hdr-btns { display: flex; justify-content: flex-end; gap: 6px; padding: 0 8px 6px; }
-.hdr-btns button { min-width: 40px; height: 34px; padding: 0 8px; font-size: 1rem; font-weight: bold; border-radius: 8px;
-    border: 1px solid #2d5a73; background: rgba(255,255,255,.08); color: #ffd700; cursor: pointer; }
+header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px; background: linear-gradient(var(--hdr-red) 0 6px, #ffde00 6px 10px); }
+header .tit { margin-top: 2px; font-family: var(--f); font-size: 2.4rem; line-height: 1; font-weight: 800; letter-spacing: .03em; }
+header small { display: block; margin-top: 5px; font-size: .8rem; font-weight: 700; letter-spacing: .38em; color: var(--oro); }
+.hdr-btns { display: flex; justify-content: flex-end; gap: 8px; padding: 0 0 8px; }
+.hdr-btns button { min-width: 42px; height: 36px; padding: 0 10px; font-size: 1rem; font-weight: 700; border: 1px solid var(--hdr-line); border-radius: 10px; background: var(--hdr-btn); color: var(--hdr-tx); }
 .hdr-btns button[hidden] { display: none; }
 
-/* guida per installare l'app su Safari */
-.guida { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 100; background: rgba(0, 0, 0, .75);
-    display: flex; align-items: center; justify-content: center; padding: 16px; }
-.guida-box { background: #1e1e1e; color: #e0e0e0; border: 2px solid #ffd700; border-radius: 12px; padding: 18px; max-width: 420px; width: 100%; }
-.guida-box h4 { margin-bottom: 10px; }
-.guida-box ol { margin: 0 0 10px 20px; line-height: 1.5; }
-.guida-box p { margin-bottom: 14px; color: #aab4bb; }
-.guida-box button { width: 100%; padding: 14px; font-size: 1.1rem; font-weight: bold; border: none; border-radius: 8px; background: #ffd700; color: #000; cursor: pointer; }
-.chiaro .guida-box { background: #fff; color: #111; }
-.chiaro .guida-box p { color: #444; }
+/* ---------- avvisi ---------- */
+#messaggioAvviso {
+    display: none; margin-bottom: 12px; padding: 10px 14px; border-radius: 10px; text-align: center;
+    background: #d63a1f; color: #fff; font-family: var(--f); font-weight: 800; font-size: 1.05rem; line-height: 1.25;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, .35); animation: pulsa 1.4s ease-in-out 3;
+}
+@keyframes pulsa { 50% { opacity: .55; } }
+#avvisoAggiornamento {
+    display: none; position: fixed; z-index: 120; left: 12px; right: 12px; bottom: calc(86px + env(safe-area-inset-bottom));
+    padding: 16px 14px; border-radius: 12px; cursor: pointer; text-align: center;
+    background: var(--oro); color: #111; border: 3px solid #111;
+    font-family: var(--f); font-size: 1.35rem; font-weight: 800; line-height: 1.15; box-shadow: 0 6px 0 var(--hard), 0 10px 30px rgba(0, 0, 0, .5);
+    animation: batti 1.4s ease-in-out infinite;
+}
+@keyframes batti { 50% { transform: scale(1.03); } }
 
-/* Marea a Venezia */
-.marea { margin: 0 0 12px; padding: 8px 12px; border-radius: 8px; background: #1e1e1e; border: 1px solid #333; border-left: 6px solid #4fc3f7; }
+/* ---------- data ---------- */
+.datebar { display: flex; margin-bottom: 12px; }
+.datepick { position: relative; flex: 1; min-width: 0; }
+.datepick .data-estesa {
+    display: block; padding: 14px 16px; border-radius: 12px; text-align: left;
+    background: var(--card); border: 2px solid var(--line); border-left: 10px solid var(--sez); box-shadow: 0 4px 0 var(--hard);
+    font-family: var(--f); font-weight: 800; font-size: 1.8rem; line-height: 1.1; color: var(--txt);
+}
+.datepick .data-estesa.vuota { color: var(--oro-txt); }
+.datepick input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; padding: 0; border: 0; font-size: 16px; }
+
+/* ---------- contenitori ---------- */
+.accordion-section { display: none; margin-bottom: 15px; }
+.accordion-section[style*="block"] { animation: sali .22s ease-out; }
+@keyframes sali { from { opacity: 0; transform: translateY(8px); } }
+.section-box { background: var(--card); border: 2px solid var(--line); border-top: 8px solid var(--sez); border-radius: 14px; padding: 14px; }
+.table-wrapper { background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 12px; margin-top: 14px; }
+.data-title { text-align: left; font-family: var(--f); font-size: 1.35rem; margin-bottom: 8px; font-weight: 800; color: var(--txt); }
+
+/* ---------- campi ---------- */
+select, input[type="date"], input#filtroMotoscafo, input#filtroHotel {
+    width: 100%; padding: 14px 16px; margin-bottom: 10px; font-size: 1.05rem;
+    border-radius: 10px; border: 2px solid var(--line); background: var(--card2); color: var(--txt); color-scheme: dark;
+}
+.chiaro select, .chiaro input[type="date"], .chiaro input[type="text"] { color-scheme: light; background: #fff; }
+input::placeholder { color: var(--mut); }
+input#filtroMotoscafo:focus, input#filtroHotel:focus { border-color: var(--sez); outline: none; }
+#motoscafo, #hotelSelect { display: none; }
+.mic { width: 100%; padding: 13px 10px; margin-bottom: 10px; font-size: 1rem; font-weight: 700; color: var(--txt); background: transparent; border: 2px dashed var(--mut); border-radius: 10px; }
+.mic.ascolta { background: #c62828; border: 2px solid #ff8a80; color: #fff; animation: pulsa 1s infinite; }
+.hint-voce, .hint { color: var(--mut); font-size: .85rem; padding: 6px 4px; }
+
+/* ---------- targhe numero (ARGOS) e hotel ---------- */
+.griglia-num { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 10px; margin: 12px 0; }
+.num-btn {
+    height: 66px; padding: 0; border: 0; border-radius: 8px; background: var(--plate); color: var(--plate-ink);
+    font-family: var(--f); font-size: 2.3rem; font-weight: 800; letter-spacing: .01em; box-shadow: 0 4px 0 var(--hard);
+}
+.hotel-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0; }
+@media (min-width: 600px) { .hotel-grid { grid-template-columns: repeat(3, 1fr); } }
+.hotel-btn {
+    padding: 15px 12px; text-align: left; font-family: var(--f); font-size: 1.15rem; font-weight: 800; color: var(--txt);
+    background: var(--card2); border: 0; border-left: 8px solid var(--sez); border-radius: 8px; box-shadow: 0 4px 0 var(--hard);
+}
+.num-btn.attivo, .hotel-btn.attivo, .seg button.attivo, button#verificaTutti.attivo { background: var(--sez); color: var(--ink); border-color: var(--ink); }
+
+/* ---------- pulsanti azione ---------- */
+button#verificaTutti, button#condividiEntrambe, .btn-condividi {
+    width: 100%; padding: 15px; margin-top: 8px; font-family: var(--f); font-size: 1.2rem; font-weight: 800;
+    color: var(--txt); background: var(--card2); border: 2px solid var(--line); border-radius: 10px; box-shadow: 0 4px 0 var(--hard);
+}
+button#condividiEntrambe, .btn-condividi { background: var(--sez); color: var(--ink); border-color: var(--sez); }
+button#verificaTutti { margin-bottom: 10px; }
+.seg { display: flex; gap: 8px; margin: 8px 0; }
+.seg button { flex: 1; padding: 16px 4px; font-family: var(--f); font-size: 1.2rem; font-weight: 800; color: var(--txt); background: var(--card2); border: 2px solid var(--line); border-radius: 10px; box-shadow: 0 4px 0 var(--hard); }
+
+/* ---------- risultati ---------- */
+#outputMotoscafo, #outputServizio, #risultatiTariffe { margin-top: 10px; font-size: 1.05rem; color: var(--txt); }
+.msg-errore { color: #ff7b72 !important; font-weight: 700; margin-top: 10px; }
+.vuoto { color: var(--alert); background: transparent; border: 2px dashed var(--alert); border-radius: 10px; padding: 14px; margin-top: 10px; text-align: center; font-weight: 700; }
+.risultato { margin-top: 12px; overflow: hidden; background: var(--card); border: 2px solid var(--line); border-radius: 14px; box-shadow: 0 4px 0 var(--hard); }
+.a-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px; font-family: var(--f); font-size: 1.55rem; font-weight: 800; line-height: 1.1; }
+.a-top span::first-letter { text-transform: uppercase; }
+.r-chip { flex: none; padding: 4px 12px; border-radius: 6px; background: var(--sez); color: var(--ink); font-style: normal; font-family: system-ui, sans-serif; font-size: .95rem; font-weight: 800; }
+.a-num { text-align: center; padding: 0 12px 16px; }
+.a-num small { display: block; margin-bottom: 6px; font-family: var(--f); font-size: 2.1rem; line-height: 1; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--txt); }
+.a-num b { display: inline-block; padding: 8px 32px 0; border-radius: 14px; background: var(--plate); color: var(--plate-ink); box-shadow: 0 5px 0 var(--hard); font-family: var(--f); font-size: clamp(5.5rem, 28vw, 8rem); line-height: .92; font-weight: 800; }
+.risultato .rt { display: block; padding: 12px 8px; background: var(--sez); color: var(--ink); text-align: center; font-family: var(--f); font-size: clamp(2.2rem, 11vw, 3.4rem); line-height: 1.1; font-weight: 800; }
+.risultato.riposo .rt { background: var(--card2); color: var(--mut); }
+.risultato.nessuno .rt { background: transparent; border-top: 2px dashed var(--mut); color: var(--mut); font-family: "Barlow", system-ui, sans-serif; font-size: 1.15rem; font-weight: 700; }
+.risultato.nessuno .a-num { padding-bottom: 12px; }
+.prossimi { margin-top: 14px; }
+.p-griglia { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+@media (min-width: 560px) { .p-griglia { grid-template-columns: repeat(6, 1fr); } }
+.p-gg { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 8px 4px 10px; border-radius: 10px; background: var(--card2); text-align: center; }
+.p-d { font-size: .85rem; font-weight: 700; color: var(--mut); text-transform: capitalize; }
+.p-n { font-family: var(--f); font-size: 1.9rem; font-weight: 800; line-height: 1; }
+.p-gg b { margin-top: 4px; font-family: var(--f); font-size: 1.2rem; line-height: 1.1; font-weight: 800; overflow-wrap: anywhere; }
+.p-gg.riposo b, .p-gg.vuota b { color: var(--mut); font-weight: 600; }
+.p-gg.vuota { opacity: .6; }
+.conteggio { text-align: left; font-family: var(--f); font-size: 1.15rem; font-weight: 800; margin: 6px 0; color: var(--oro-txt); }
+.legenda { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.chip { padding: 5px 12px; border-radius: 6px; font-size: .85rem; font-weight: 800; }
+.chip-nota { background: var(--oro); color: #000; padding: 4px 10px; border-radius: 6px; font-size: .88rem; font-weight: 800; }
+footer { text-align: center; color: var(--mut); font-size: .9rem; margin-top: 20px; }
+
+/* ---------- tabelle ---------- */
+table { width: 100%; border-collapse: collapse; }
+th { padding: 8px 10px; font-size: .85rem; font-weight: 700; text-align: center; color: var(--mut) !important; background: transparent; border-bottom: 2px solid var(--line); }
+td { padding: 11px 10px; font-size: 1.05rem; font-weight: 600; text-align: center; color: var(--txt) !important; border-bottom: 1px solid var(--line); }
+.table-wrapper tbody td { padding: 12px 10px; }
+.table-wrapper tbody td:first-child { font-family: var(--f); font-weight: 800; font-size: 2.3rem; line-height: 1; }
+td.nota-cella { font-weight: 700; text-align: left; }
+.orario-unico { font-family: var(--f); font-size: 1.5rem; font-weight: 800; }
+.orario-frase { display: block; margin-top: 6px; padding: 5px 8px; border-radius: 6px; background: rgba(0, 0, 0, .45); color: #fff; font-family: system-ui, sans-serif; font-size: .95rem; font-weight: 700; line-height: 1.25; }
+
+/* colori dei turni: tinte piene (l'immagine condivisa le legge da qui) */
+.verde td, td.verde, .chip.verde { background: var(--verde-bg) !important; color: var(--verde-tx) !important; }
+.arancio td, td.arancio, .chip.arancio { background: var(--arancio-bg) !important; color: var(--arancio-tx) !important; }
+.giallo td, td.giallo, .chip.giallo { background: var(--giallo-bg) !important; color: var(--giallo-tx) !important; }
+.blu td, td.blu, .chip.blu { background: var(--blu-bg) !important; color: var(--blu-tx) !important; }
+.viola td, td.viola, .chip.viola { background: var(--viola-bg) !important; color: var(--viola-tx) !important; }
+
+/* tariffe */
+.riga-pari td { background-color: var(--card2) !important; }
+.riga-dispari td { background-color: transparent !important; }
+.riga-supplemento-titolo td { background-color: #000 !important; color: var(--oro) !important; font-weight: 800; border-bottom: 2px solid var(--oro); }
+.table-wrapper td.imp { font-family: var(--f); font-size: 1.9rem; font-weight: 800; color: var(--oro-txt) !important; }
+tr.senza-prezzo td { opacity: .4; }
+.suppl { padding: 10px; margin-bottom: 12px; text-align: center; background: var(--card); border: 2px solid var(--line); border-radius: 12px; }
+.suppl-t { color: var(--mut); font-size: .85rem; font-weight: 700; margin-bottom: 4px; }
+.suppl span { display: inline-block; background: var(--card2); border-radius: 6px; padding: 6px 12px; margin: 3px; font-size: .95rem; }
+.suppl b { color: var(--oro-txt); }
+.prossimi { margin-top: 14px; padding: 12px; background: var(--card); border: 2px solid var(--line); border-radius: 12px; }
+.prossimi .pt { color: var(--mut); font-size: .95rem; font-weight: 700; margin-bottom: 8px; }
+.prossimi td { padding: 10px 8px; }
+.prossimi td:first-child { text-align: left; color: var(--mut) !important; text-transform: capitalize; }
+.prossimi td:last-child { font-family: var(--f); font-size: 1.3rem; font-weight: 800; }
+
+/* ---------- marea: indicatore con le soglie di Venezia ---------- */
+.marea { margin: 0 0 12px; padding: 12px 16px 10px; border-radius: 12px; background: #0d0d0d; color: #fff; box-shadow: 0 4px 0 var(--hard); }
 .marea[hidden] { display: none; }
-.marea-riga { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-.marea-tit { font-weight: bold; font-size: .95rem; }
-.marea-val { font-weight: bold; font-size: 1.6rem; white-space: nowrap; }
-.marea-sotto { display: flex; justify-content: space-between; gap: 8px; font-size: .9rem; color: #cfd8dc; }
-.marea-fonte { font-size: .68rem; color: #8a97a0; margin-top: 2px; }
-.marea[data-liv="s"] { border-left-color: #ffd700; }
-.marea[data-liv="a"] { border-left-color: #ff9800; background: #3a2a10; }
-.marea[data-liv="e"] { border-left-color: #f44336; background: #3a1414; }
-.marea[data-liv="x"] { border-left-color: #666; }
-.marea[data-liv="x"] .marea-val { font-size: 1rem; font-weight: normal; color: #ffb066; }
-.marea-sotto .vecchio { color: #ffb066; font-weight: bold; }
-.chiaro .marea { background: #fff; border-color: #d5dbe1; }
-.chiaro .marea-sotto { color: #333; }
-.chiaro .marea-fonte { color: #5f6b76; }
-.chiaro .marea[data-liv="s"] { border-left-color: #b89800; }
-.chiaro .marea[data-liv="a"] { border-left-color: #e07b00; background: #fff1dc; }
-.chiaro .marea[data-liv="e"] { border-left-color: #d32f2f; background: #ffe0e0; }
-.chiaro .marea[data-liv="x"] .marea-val { color: #b25a00; }
-.chiaro .marea-sotto .vecchio { color: #b25a00; }
+.marea-riga { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.marea-tit { font-weight: 700; font-size: 1rem; }
+.marea-val { font-family: var(--f); font-weight: 800; font-size: 3.4rem; line-height: 1; white-space: nowrap; color: #6fd0ff; }
+.marea[data-liv="s"] .marea-val { color: var(--oro); }
+.marea[data-liv="a"] .marea-val { color: #ff9a3c; }
+.marea[data-liv="e"] .marea-val { color: #ff5a47; }
+.marea-scala { position: relative; height: 12px; margin: 10px 3px 26px; border-radius: 6px;
+    background: linear-gradient(90deg, rgba(255,255,255,.22) 0 72%, var(--oro) 72% 84%, #ff8a1f 84% 96%, #e0301e 96% 100%); }
+.marea-scala i { position: absolute; top: -7px; left: 0; width: 6px; height: 26px; margin-left: -3px; border-radius: 3px; background: #fff; box-shadow: 0 0 0 3px #0d0d0d; transition: left .6s ease-out; }
+.marea-scala u { position: absolute; top: 19px; transform: translateX(-50%); text-decoration: none; font-size: .75rem; font-weight: 700; opacity: .75; }
+.marea-sotto { display: flex; justify-content: space-between; gap: 8px; font-size: .95rem; font-weight: 600; opacity: .92; }
+.marea-fonte { font-size: .68rem; margin-top: 3px; opacity: .6; }
+.marea[data-liv="x"] .marea-val { font-size: 1.1rem; font-weight: 700; color: var(--alert); }
+.marea[data-liv="x"] .marea-scala { display: none; }
+.marea-sotto .vecchio { font-weight: 800; text-decoration: underline; }
 
-/* Numeri utili */
-.numeri { margin: 0 0 12px; }
-.numeri summary { list-style: none; width: 100%; box-sizing: border-box; padding: 14px; font-size: 1.1rem; border: 1px solid #2d5a73;
-    border-radius: 8px; background: #1a3a4b; color: #aae0ff; font-weight: bold; cursor: pointer; text-align: center; }
-.numeri summary::-webkit-details-marker { display: none; }
-.numeri[open] summary { background: #ffd700; color: #000; border-color: #ffd700; }
-.numeri-lista { margin-top: 8px; display: grid; gap: 8px; }
-.numero { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px; border-radius: 8px;
-    border: 1px solid #333; background: #1e1e1e; color: #fff; text-decoration: none; font-size: 1.05rem; }
-.numero b { white-space: nowrap; color: #fff; background: #2e7d32; padding: 8px 14px; border-radius: 20px; font-size: 1rem; }
-.numero b::before { content: "📞 "; }
-.numero:active { opacity: .7; }
-.numeri-hint { font-size: .85rem; color: #cfd8dc; text-align: center; }
-.chiaro .numeri summary { background: #dbeafe; color: #0b3a66; border-color: #93b4d8; }
-.chiaro .numeri[open] summary { background: #ffd700; color: #000; border-color: #b89800; }
-.chiaro .numero { background: #fff; border-color: #d5dbe1; color: #111; }
-.chiaro .numero b { color: #fff; background: #2e7d32; }
-.chiaro .numeri-hint { color: #333; }
-
-/* Frase sotto l'orario nella tabella APT */
-.orario-unico { font-size: 1.3rem; font-weight: bold; }
-.orario-frase { display: block; margin-top: 6px; padding: 4px 8px; border-radius: 8px; background: rgba(0,0,0,.45); color: #fff; font-size: .95rem; font-weight: bold; line-height: 1.25; }
-
-/* Campi APT (EXCELSIOR / NOTTE) */
-.campi-apt-data { margin: 0 0 8px; font-size: 1.6rem; font-weight: bold; color: #fff; line-height: 1.2; }
-.campi-apt-lista { display: flex; flex-wrap: wrap; gap: 0 8px; }
-.campo-apt { flex: 1 1 140px; min-width: 0; margin-bottom: 12px; padding: 8px 12px; border-radius: 8px; background: #1e1e1e; border: 1px solid #333; border-left: 6px solid #ffd700; }
+/* ---------- campi APT (EXCELSIOR / NOTTE) ---------- */
+.campi-apt-data { margin: 0 0 8px; font-family: var(--f); font-size: 1.6rem; font-weight: 800; color: var(--txt); line-height: 1.15; }
+.campi-apt-lista { display: flex; flex-wrap: wrap; gap: 0 10px; }
+.campo-apt { flex: 1 1 140px; min-width: 0; margin-bottom: 12px; padding: 10px 14px; border-radius: 12px; background: var(--card); border: 2px solid var(--line); border-left: 10px solid var(--oro); box-shadow: 0 4px 0 var(--hard); }
 .campo-apt[hidden] { display: none; }
 .campo-apt-testa { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
-.campo-apt-nome { font-weight: bold; font-size: .95rem; color: #ffd700; text-transform: uppercase; }
-.campo-apt-barche { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 2px; }
-.campo-apt-barca { font-size: 1.9rem; font-weight: bold; color: #fff; line-height: 1.15; }
-.campo-apt-vuoto { margin-top: 4px; font-size: .9rem; color: #ffb066; }
-.chiaro .campo-apt { background: #fff; border-color: #d5dbe1; border-left-color: #b89800; }
-.chiaro .campo-apt-nome { color: #7a6200; }
-.chiaro .campi-apt-data { color: #111; }
-.chiaro .campo-apt-barca { color: #111; }
-.chiaro .campo-apt-vuoto { color: #b25a00; }
-@media (max-width: 380px) { .campo-apt { padding: 8px 10px; } .campo-apt-nome { font-size: .85rem; } .campi-apt-data { font-size: 1.45rem; } }
+.campo-apt-nome { font-family: var(--f); font-weight: 800; font-size: 1.1rem; color: var(--oro-txt); text-transform: uppercase; }
+.campo-apt-barche { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 2px; }
+.campo-apt-barca { font-family: var(--f); font-size: 3rem; font-weight: 800; color: var(--txt); line-height: 1.05; }
+.campo-apt-vuoto { margin-top: 4px; font-size: .9rem; color: var(--alert); }
+
+/* ---------- guida installazione ---------- */
+.guida { position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, .75); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.guida-box { background: var(--card); color: var(--txt); border: 2px solid var(--line); border-top: 8px solid var(--oro); border-radius: 14px; padding: 20px; max-width: 420px; width: 100%; }
+.guida-box ol { margin: 0 0 10px 20px; line-height: 1.55; }
+.guida-box p { margin-bottom: 14px; color: var(--mut); }
+.guida-box button { width: 100%; padding: 14px; font-family: var(--f); font-size: 1.2rem; font-weight: 800; border: 0; border-radius: 10px; background: var(--oro); color: var(--ink); }
+
+/* ---------- barra in basso: tre tasti, tre colori ---------- */
+.nav { position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(3, 1fr); background: #000000; padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -6px 20px rgba(0, 0, 0, .4); border-top: 1px solid var(--line); }
+.nav .tab {
+    display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 9px 2px 10px; border: 0; border-top: 6px solid var(--c);
+    background: transparent; color: #cfe0ea; font-family: var(--f); font-size: 1.1rem; font-weight: 800; letter-spacing: .03em;
+}
+.nav .tab::before { font-size: 1.4rem; line-height: 1.2; }
+.btn-argos { --c: #38a8e8; } .btn-salute { --c: #2dc596; } .btn-tariffe { --c: #f4b400; }
+.nav .tab.aperto { background: var(--c); color: var(--ink); }
+
+@media (min-width: 700px) { body { max-width: 720px; margin: 0 auto; } }
+@media (max-width: 380px) { header .tit { font-size: 1.7rem; } .campi-apt-data { font-size: 1.35rem; } .datepick .data-estesa { font-size: 1.35rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---------- icone disegnate (al posto delle emoji) ---------- */
+:root { --i-compass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M15.5 8.5l-2 5-5 2 2-5z'/%3E%3C/svg%3E"); --i-boat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 14.5h19l-3.5 5H6z'/%3E%3Cpath d='M7 14.5l2-5h6.5l2.5 5'/%3E%3Cpath d='M12 9.5V4.5h4'/%3E%3C/svg%3E"); --i-euro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.5 6.5a7 7 0 1 0 0 11'/%3E%3Cpath d='M4 10.5h9M4 13.5h9'/%3E%3C/svg%3E"); --i-phone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h3l2 5-2 1.5a11 11 0 0 0 5.5 5.5L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z'/%3E%3C/svg%3E"); --i-cal: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4'/%3E%3C/svg%3E"); --i-mic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='3' width='6' height='11' rx='3'/%3E%3Cpath d='M5 11a7 7 0 0 0 14 0M12 18v3'/%3E%3C/svg%3E"); }
+.nav .tab::before, .mic::before, .datepick .data-estesa::before, .campi-apt-data::before {
+    content: ""; display: inline-block; width: 1.15em; height: 1.15em; background: currentColor;
+    -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
+.nav .tab::before { width: 28px; height: 28px; font-size: 1rem; }
+.btn-argos::before { --ic: var(--i-compass); } .btn-salute::before { --ic: var(--i-boat); } .btn-tariffe::before { --ic: var(--i-euro); }
+.nav .tab::before { content: ""; }
+.mic::before { --ic: var(--i-mic); margin-right: .45em; vertical-align: -.2em; }
+.datepick .data-estesa::before, .campi-apt-data::before { --ic: var(--i-cal); margin-right: .4em; vertical-align: -.12em; }
+.datepick .data-estesa.vuota::before { opacity: .9; }
+
+/* ---------- logo del Consorzio su targa bianca ---------- */
+header .logo { width: 100%; margin: 0 auto; }
+header .logo-c { display: none !important; }
+.chiaro header .logo-c { display: block !important; }
+.chiaro header .logo-s { display: none !important; }
+header .logo img { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; }
+header .tit, header small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .marea-scala i { transition: none; } }

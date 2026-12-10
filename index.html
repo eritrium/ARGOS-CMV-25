@@ -10,6 +10,8 @@
     <meta name="apple-mobile-web-app-title" content="Motoscafi">
     <script>try{var d=document.documentElement;if(localStorage.getItem('tema')==='chiaro')d.classList.add('chiaro');var f=localStorage.getItem('testo');if(f)d.style.fontSize=f+'%';}catch(e){}</script>
     <title>CONSORZIO MOTOSCAFI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@500;700&display=swap">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -29,6 +31,7 @@
         <button id="btnTesto" type="button" title="Ingrandisci il testo">A</button>
         <button id="btnTema" type="button" title="Tema chiaro o scuro">☀️</button>
     </div>
+    <div class="logo"><img class="logo-c" src="logo.svg" alt="Consorzio Motoscafi Venezia"><img class="logo-s" src="logo-scuro.svg" alt="Consorzio Motoscafi Venezia"></div>
     <span class="tit">CONSORZIO MOTOSCAFI</span><small>VENEZIA</small></header>
 
 <!-- DATA GRANDE sopra la marea: e' la data dei campi EXCELSIOR/NOTTE (si vede solo se c'e' almeno un campo attivo) -->
@@ -36,7 +39,8 @@
 
 <!-- MAREA A VENEZIA (dati aperti del Comune, Centro Maree) -->
 <div id="marea" class="marea" hidden>
-    <div class="marea-riga"><span class="marea-tit">🌊 Marea · Punta Salute</span><span id="mareaValore" class="marea-val"></span></div>
+    <div class="marea-riga"><span class="marea-tit">Marea · Punta Salute</span><span id="mareaValore" class="marea-val"></span></div>
+    <div class="marea-scala"><i id="mareaPunto"></i><u style="left:40%">0</u><u style="left:72%">80</u><u style="left:84%">110</u><u style="left:96%">140</u></div>
     <div class="marea-sotto"><span id="mareaStato"></span><span id="mareaOra"></span></div>
     <div class="marea-fonte">Fonte: Comune di Venezia – Centro Maree · dato in tempo reale</div>
 </div>
@@ -44,22 +48,9 @@
 <!-- CAMPI APT (EXCELSIOR, NOTTE...): si attivano e si cambiano dal file campi.txt, non da qui -->
 <div id="campiApt" class="campi-apt"></div>
 
-<!-- NUMERI UTILI -->
-<details id="numeriUtili" class="numeri">
-    <summary>📞 Numeri utili</summary>
-    <div class="numeri-lista">
-        <div class="numeri-hint">Tocca un numero per chiamare</div>
-        <a class="numero" href="tel:+390412406745"><span>Centralino</span><b>041 240 6745</b></a>
-        <a class="numero" href="tel:+390412406712"><span>Mario</span><b>041 240 6712</b></a>
-        <a class="numero" href="tel:+390412406746"><span>Celeste</span><b>041 240 6746</b></a>
-        <a class="numero" href="tel:+390412406716"><span>Chiara</span><b>041 240 6716</b></a>
-        <a class="numero" href="tel:+390412406714"><span>Giovanni</span><b>041 240 6714</b></a>
-    </div>
-</details>
-
 <div class="datebar" id="barraData">
     <div class="datepick" id="datepick">
-        <span id="dataEstesa" class="data-estesa vuota">📅 Scegli la data</span>
+        <span id="dataEstesa" class="data-estesa vuota">Scegli la data</span>
         <input type="date" id="dataGlobale" aria-label="Scegli la data">
     </div>
 </div>
@@ -126,7 +117,7 @@
 
             <input type="text" id="filtroMotoscafo" placeholder="Cerca il numero (es. 15)" autocomplete="off">
 
-            <button type="button" class="mic mic-largo" data-per="filtroMotoscafo">🎤 Dì «tredici domani»</button>
+            <button type="button" class="mic mic-largo" data-per="filtroMotoscafo">Dì «tredici domani»</button>
 
             <button id="verificaTutti" type="button">Tutti i motoscafi</button>
 
@@ -140,7 +131,7 @@
         <div class="section-box">
             <input type="date" id="dataServizio" hidden>
 
-            <button type="button" class="mic mic-largo" data-per="servizi">🎤 Dì «apt domani»</button>
+            <button type="button" class="mic mic-largo" data-per="servizi">Dì «apt domani»</button>
 
             <div class="seg" id="segServizio">
                 <button type="button" data-s="APT">APT</button>
@@ -190,7 +181,7 @@
                 <option value="RIALTO">RIALTO</option>
             </select>
 
-            <button type="button" class="mic mic-largo" data-per="filtroHotel">🎤 Dì «Gritti»</button>
+            <button type="button" class="mic mic-largo" data-per="filtroHotel">Dì «Gritti»</button>
 
             <input type="text" id="filtroHotel" placeholder="Cerca l'hotel (es. gri)" autocomplete="off">
             <div id="grigliaHotel" class="hotel-grid"></div>

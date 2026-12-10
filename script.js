@@ -1,6 +1,6 @@
 // ===== VERSIONE DELLA PAGINA =====
 // Quando aggiorni il sito, cambia questo numero e quello in version.json (devono essere uguali)
-const VERSIONE_PAGINA = "28";
+const VERSIONE_PAGINA = "29";
 
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -45,16 +45,28 @@ document.addEventListener('DOMContentLoaded', function () {
         return `<div class="vuoto">Per il ${f(data)} i dati ${cosa} non sono ancora caricati.<br>Disponibili dal ${f(min)} al ${f(max)}.</div>`;
     }
 
-    function prossimiGiorni(turni, mezzo, data) {       // i 6 giorni dopo la data scelta
+    function cartaTurno(mezzo, data, turno) {          // il riquadro grande con il turno del giorno
+        const [y, m, d] = data.split('-').map(Number), dt = new Date(y, m - 1, d);
+        const quando = dt.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
+        const o = new Date(), diff = Math.round((dt - new Date(o.getFullYear(), o.getMonth(), o.getDate())) / 86400000);
+        const chip = ({ '0': 'Oggi', '1': 'Domani', '-1': 'Ieri' })[diff];
+        const stato = !turno ? 'nessuno' : /riposo|ferie|libero|malattia|assente/i.test(turno) ? 'riposo' : '';
+        return `<div class="risultato ${stato}"><div class="a-top"><span>${quando}</span>${chip ? `<i class="r-chip">${chip}</i>` : ''}</div>` +
+            `<div class="a-num"><small>Motoscafo</small><b>${esc(mezzo)}</b></div>` +
+            `<div class="rt">${turno ? esc(turno) : 'Nessun turno per questo motoscafo'}</div></div>`;
+    }
+
+    function prossimiGiorni(turni, mezzo, data) {       // i 6 giorni dopo la data scelta, a schede
         const mio = new Map(turni.filter(x => x.motoscafo === mezzo).map(x => [x.data, x.turno]));
         const [y, m, d] = data.split('-').map(Number);
-        let righe = '';
+        let schede = '';
         for (let k = 1; k <= 6; k++) {
-            const dt = new Date(y, m - 1, d + k), iso = isoData(dt);
-            const nome = dt.toLocaleDateString('it-IT', { weekday: 'short', day: '2-digit', month: '2-digit' });
-            righe += `<tr><td>${nome}</td><td>${mio.get(iso) ? esc(mio.get(iso)) : '-'}</td></tr>`;
+            const dt = new Date(y, m - 1, d + k), t = mio.get(isoData(dt));
+            const cl = !t ? ' vuota' : /riposo|ferie|libero|malattia|assente/i.test(t) ? ' riposo' : '';
+            schede += `<div class="p-gg${cl}"><span class="p-d">${dt.toLocaleDateString('it-IT', { weekday: 'short' })}</span>` +
+                `<span class="p-n">${dt.getDate()}</span><b>${t ? esc(t) : '–'}</b></div>`;
         }
-        return `<div class="prossimi"><div class="pt">PROSSIMI GIORNI</div><table><tbody>${righe}</tbody></table></div>`;
+        return `<div class="prossimi"><div class="pt">Prossimi giorni</div><div class="p-griglia">${schede}</div></div>`;
     }
 
     async function mostraArgos() {
@@ -79,8 +91,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     <table><thead><tr><th>Num</th><th>Turno</th></tr></thead><tbody>${righe}</tbody></table></div>`;
             } else {
                 const t = del.find(x => x.motoscafo === scelta);
-                outputMotoscafo.innerHTML = `<div class="risultato"><div class="rn">Motoscafo ${esc(scelta)}</div>
-                    <div class="rd">${formatDate(data)}</div><div class="rt">${t && t.turno ? esc(t.turno) : 'Nessun turno per questo motoscafo'}</div></div>` + prossimiGiorni(turni, scelta, data);
+                outputMotoscafo.innerHTML = cartaTurno(scelta, data, t && t.turno) + prossimiGiorni(turni, scelta, data);
                 outputMotoscafo.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }
         } catch (e) {
@@ -523,7 +534,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const dataEstesa = document.getElementById('dataEstesa');
     function aggiornaDataEstesa() {
         const v = dataGlobale.value;
-        dataEstesa.textContent = '📅 ' + (v ? formatDate(v) : 'Scegli la data');
+        dataEstesa.textContent = (v ? formatDate(v) : 'Scegli la data');
         dataEstesa.classList.toggle('vuota', !v);
         try { aggiornaCampiApt(); } catch (e) { /* il blocco dei campi parte dopo */ }
     }
@@ -801,37 +812,50 @@ document.addEventListener('DOMContentLoaded', function () {
     const avvisoAggiornamento = document.getElementById('avvisoAggiornamento');
     const infoAggiornamento = document.getElementById('infoAggiornamento');
 
-    function controllaVersione() {
+    async function applicaAggiornamento() {
+        avvisoAggiornamento.textContent = 'Aggiornamento in corso...';
+        avvisoAggiornamento.style.display = 'block';
+        try {
+            // forza il telefono a scaricare di nuovo i file, ignorando quelli in memoria
+            await Promise.all(['index.html', 'script.js', 'style.css', 'logo.svg', 'logo-scuro.svg']
+                .map(f => fetch(f, { cache: 'reload' })));
+        } catch (e) { /* si ricarica comunque */ }
+        const url = new URL(window.location.href);
+        url.searchParams.set('v', Date.now());
+        window.location.href = url.toString();
+    }
+
+    // auto = true: quando l'app viene aperta o riaperta, si aggiorna da sola (una volta sola per versione).
+    // Se non puo' (o e' la seconda volta), compare il grande avviso fisso sopra la barra in basso.
+    function controllaVersione(auto) {
         fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
             .then(r => r.json())
             .then(v => {
                 if (v.aggiornato && infoAggiornamento) {
                     infoAggiornamento.textContent = 'Dati aggiornati al ' + v.aggiornato;
                 }
-                if (String(v.versione) !== VERSIONE_PAGINA) {
-                    avvisoAggiornamento.textContent = 'Sono disponibili nuovi aggiornamenti. Tocca qui per aggiornare (' + VERSIONE_PAGINA + ' → ' + v.versione + ')';
-                    avvisoAggiornamento.style.display = 'block';
-                }
+                const nuova = String(v.versione);
+                if (nuova === VERSIONE_PAGINA) { avvisoAggiornamento.style.display = 'none'; return; }
+                let possoAuto = false;
+                try {
+                    if (localStorage.getItem('autoAgg') !== nuova) { localStorage.setItem('autoAgg', nuova); possoAuto = true; }
+                } catch (e) { /* senza memoria locale niente automatico: evita ricariche a ripetizione */ }
+                if (auto && possoAuto) { applicaAggiornamento(); return; }
+                avvisoAggiornamento.textContent = '\u21BB Nuova versione disponibile \u2013 TOCCA QUI PER AGGIORNARE';
+                avvisoAggiornamento.style.display = 'block';
             })
             .catch(() => { /* offline: nessun avviso */ });
     }
 
-    avvisoAggiornamento.addEventListener('click', async () => {
-        avvisoAggiornamento.textContent = 'Aggiornamento in corso...';
-        try {
-            // forza il telefono a scaricare di nuovo i file, ignorando quelli in memoria
-            await Promise.all(['index.html', 'script.js', 'style.css']
-                .map(f => fetch(f, { cache: 'reload' })));
-        } catch (e) { /* si ricarica comunque */ }
-        const url = new URL(window.location.href);
-        url.searchParams.set('v', Date.now());
-        window.location.href = url.toString();
-    });
+    avvisoAggiornamento.addEventListener('click', applicaAggiornamento);
 
-    controllaVersione();
+    controllaVersione(true);
     document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') controllaVersione();
+        if (document.visibilityState === 'visible') controllaVersione(true);
     });
+    window.addEventListener('pageshow', e => { if (e.persisted) controllaVersione(true); });
+    window.addEventListener('online', () => controllaVersione(false));
+    setInterval(() => { if (document.visibilityState === 'visible') controllaVersione(false); }, 10 * 60 * 1000);
 
 
     // ===== CAMPI APT (EXCELSIOR / NOTTE) =====
@@ -876,7 +900,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const giorno = new Date(yy, mm - 1, dd).toLocaleDateString('it-IT', { weekday: 'long' });
         if (elDataCampi) {
             elDataCampi.hidden = !campi.length;
-            elDataCampi.textContent = '📅 ' + giorno.charAt(0).toUpperCase() + giorno.slice(1) + ' ' + data.slice(8, 10) + '/' + data.slice(5, 7);
+            elDataCampi.textContent = new Date(+data.slice(0, 4), +data.slice(5, 7) - 1, +data.slice(8, 10)).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
         }
         if (!campi.length) { contCampiApt.innerHTML = ''; return; }
         let righe = null;
@@ -951,6 +975,8 @@ document.addEventListener('DOMContentLoaded', function () {
         const liv = livelloMarea(r.cm);
         boxMarea.dataset.liv = liv[0];
         v.textContent = segno + r.cm + ' cm';
+        const pt = document.getElementById('mareaPunto');   // indicatore sulla scala da -100 a +150 cm
+        if (pt) pt.style.left = Math.max(0, Math.min(100, (r.cm + 100) / 250 * 100)) + '%';
         st.textContent = liv[1];
         if (eta > MAREA_VECCHIA) {
             boxMarea.style.opacity = '0.75';
