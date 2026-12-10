@@ -46,15 +46,21 @@ document.addEventListener('DOMContentLoaded', function () {
         return `<div class="vuoto">Per il ${f(data)} i dati ${cosa} non sono ancora caricati.<br>Disponibili dal ${f(min)} al ${f(max)}.</div>`;
     }
 
+    function spezzaTurno(t) {                           // "TRONCHETTO 8-18 (SALUTE 8-20)" -> principale + parte tra parentesi
+        const m = /^(.*?)\s*(\(.*\))\s*$/.exec(String(t));
+        return m && m[1] ? { main: m[1], extra: m[2] } : { main: String(t), extra: '' };
+    }
+
     function cartaTurno(mezzo, data, turno) {          // il riquadro grande con il turno del giorno
         const [y, m, d] = data.split('-').map(Number), dt = new Date(y, m - 1, d);
         const quando = dt.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
         const o = new Date(), diff = Math.round((dt - new Date(o.getFullYear(), o.getMonth(), o.getDate())) / 86400000);
         const chip = ({ '0': 'Oggi', '1': 'Domani', '-1': 'Ieri' })[diff];
         const stato = !turno ? 'nessuno' : /riposo|ferie|libero|malattia|assente/i.test(turno) ? 'riposo' : '';
+        const sp = turno ? spezzaTurno(turno) : null;
         return `<div class="risultato ${stato}"><div class="a-top"><span>${quando}</span>${chip ? `<i class="r-chip">${chip}</i>` : ''}</div>` +
             `<div class="a-num"><small>Motoscafo</small><b>${esc(mezzo)}</b></div>` +
-            `<div class="rt">${turno ? esc(turno) : 'Nessun turno per questo motoscafo'}</div></div>`;
+            `<div class="rt">${sp ? esc(sp.main) + (sp.extra ? `<small>${esc(sp.extra)}</small>` : '') : 'Nessun turno per questo motoscafo'}</div></div>`;
     }
 
     function prossimiGiorni(turni, mezzo, data) {       // i 6 giorni dopo la data scelta, uno per riga
@@ -64,8 +70,10 @@ document.addEventListener('DOMContentLoaded', function () {
         for (let k = 1; k <= 6; k++) {
             const dt = new Date(y, m - 1, d + k), t = mio.get(isoData(dt));
             const cl = !t ? ' vuota' : /riposo|ferie|libero|malattia|assente/i.test(t) ? ' riposo' : '';
-            righe += `<div class="p-gg${cl}"><span class="p-n">${dt.getDate()}</span>` +
-                `<span class="p-d">${dt.toLocaleDateString('it-IT', { weekday: 'long' })}</span><b>${t ? esc(t) : '\u2013'}</b></div>`;
+            const sp = t ? spezzaTurno(t) : { main: '\u2013', extra: '' };
+            righe += `<div class="p-gg${cl}"><span class="p-n">${dt.getDate()}</span><div class="p-c">` +
+                `<span class="p-d">${dt.toLocaleDateString('it-IT', { weekday: 'long' })}</span><b>${esc(sp.main)}</b>` +
+                `${sp.extra ? `<em>${esc(sp.extra)}</em>` : ''}</div></div>`;
         }
         return `<div class="prossimi"><div class="pt">Prossimi giorni</div><div class="p-griglia">${righe}</div></div>`;
     }

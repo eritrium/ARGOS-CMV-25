@@ -156,16 +156,19 @@ button#verificaTutti { margin-bottom: 10px; }
 .a-num small { display: block; margin-bottom: 6px; font-family: var(--f); font-size: 2.1rem; line-height: 1; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--txt); }
 .a-num b { display: inline-block; padding: 8px 32px 0; border-radius: 14px; background: var(--plate); color: var(--plate-ink); box-shadow: 0 5px 0 var(--hard); font-family: var(--f); font-size: clamp(5.5rem, 28vw, 8rem); line-height: .92; font-weight: 800; }
 .risultato .rt { display: block; padding: 12px 8px; background: var(--sez); color: var(--ink); text-align: center; font-family: var(--f); font-size: clamp(2.2rem, 11vw, 3.4rem); line-height: 1.1; font-weight: 800; }
+.risultato .rt small { display: block; margin-top: 2px; font-family: var(--f); font-size: .5em; line-height: 1.1; font-weight: 700; opacity: .8; }
 .risultato.riposo .rt { background: var(--card2); color: var(--mut); }
 .risultato.nessuno .rt { background: transparent; border-top: 2px dashed var(--mut); color: var(--mut); font-family: "Barlow", system-ui, sans-serif; font-size: 1.15rem; font-weight: 700; }
 .risultato.nessuno .a-num { padding-bottom: 12px; }
 .prossimi { margin-top: 14px; }
 .p-griglia { display: grid; gap: 8px; }
-.p-gg { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; background: var(--card2); }
-.p-n { flex: none; width: 2.4rem; text-align: center; font-family: var(--f); font-size: 2.3rem; line-height: 1; font-weight: 800; }
-.p-d { flex: 1; min-width: 0; font-size: 1.15rem; font-weight: 700; color: var(--mut); }
+.p-gg { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-radius: 10px; background: var(--card2); min-width: 0; }
+.p-n { flex: none; width: 2.4rem; text-align: center; font-family: var(--f); font-size: 2.4rem; line-height: 1; font-weight: 800; }
+.p-c { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.p-d { font-size: 1rem; font-weight: 700; color: var(--mut); }
 .p-d::first-letter { text-transform: uppercase; }
-.p-gg b { flex: none; text-align: right; font-family: var(--f); font-size: clamp(1.3rem, 5.6vw, 1.8rem); line-height: 1.05; font-weight: 800; white-space: nowrap; }
+.p-gg b { font-family: var(--f); font-size: 1.7rem; line-height: 1.05; font-weight: 800; overflow-wrap: anywhere; }
+.p-gg em { margin-top: 1px; font-style: normal; font-size: 1.05rem; font-weight: 700; color: var(--mut); }
 .p-gg.riposo b { color: var(--mut); font-weight: 600; }
 .p-gg.vuota { opacity: .55; }
 .conteggio { text-align: left; font-family: var(--f); font-size: 1.15rem; font-weight: 800; margin: 6px 0; color: var(--oro-txt); }
