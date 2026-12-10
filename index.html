@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@500;700&display=swap">
     <script>
         // Carica CSS e script con un numero nell'indirizzo: quando si aggiorna, il numero cambia e il telefono e' costretto a scaricare file nuovi.
-        var V='';try{var m=location.search.match(/[?&]v=(\d+)/);if(m){V=m[1];localStorage.setItem('vAsset',V);}else{V=localStorage.getItem('vAsset')||'';}}catch(e){}
+        var V='';try{var m=location.search.match(/[?&]v=([\w.\-]+)/);if(m){V=m[1];localStorage.setItem('vAsset',V);}else{V=localStorage.getItem('vAsset')||'';}}catch(e){}
         document.write('<link rel="stylesheet" href="style.css?v='+V+'">');
     </script>
 </head>
@@ -31,12 +31,20 @@
 
 <header>
     <div class="hdr-btns">
-        <button id="btnInstalla" type="button" hidden title="Installa l'app">📲</button>
+        <button id="btnInstalla" type="button" hidden title="Installa l'app">Installa</button>
         <button id="btnTesto" type="button" title="Ingrandisci il testo">A</button>
         <button id="btnTema" type="button" title="Tema chiaro o scuro">☀️</button>
     </div>
     <div class="logo"><img class="logo-c" src="logo.svg" alt="Consorzio Motoscafi Venezia"><img class="logo-s" src="logo-scuro.svg" alt="Consorzio Motoscafi Venezia"></div>
     <span class="tit">CONSORZIO MOTOSCAFI</span><small>VENEZIA</small></header>
+
+<!-- INVITO A INSTALLARE L'APP (compare solo se non e' gia' sulla Home) -->
+<div id="invitoInstalla" class="invito" hidden>
+    <img class="invito-ico" src="apple-touch-icon.png" alt="" width="56" height="56">
+    <div class="invito-testo"><b>Tieni l'app sulla Home</b><span>Si apre con un tocco, come le altre app, senza cercare ogni volta il link.</span></div>
+    <button type="button" id="invitoSi">Aggiungi alla Home</button>
+    <button type="button" id="invitoNo" class="invito-no">Non ora</button>
+</div>
 
 <!-- DATA GRANDE sopra la marea: e' la data dei campi EXCELSIOR/NOTTE (si vede solo se c'e' almeno un campo attivo) -->
 <div id="dataCampi" class="campi-apt-data" hidden></div>

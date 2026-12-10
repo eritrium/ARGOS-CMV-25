@@ -1,6 +1,7 @@
 // ===== VERSIONE DELLA PAGINA =====
-// Quando aggiorni il sito, cambia questo numero e quello in version.json (devono essere uguali)
-const VERSIONE_PAGINA = "31";
+// Per aggiornare il sito basta cambiare il numero in version.json (qui non c'e' piu' niente da cambiare).
+// Il numero della versione che sta girando arriva dal caricatore in index.html (variabile V).
+const VERSIONE_PAGINA = (typeof V !== 'undefined' && V) ? String(V) : '';
 
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -56,17 +57,17 @@ document.addEventListener('DOMContentLoaded', function () {
             `<div class="rt">${turno ? esc(turno) : 'Nessun turno per questo motoscafo'}</div></div>`;
     }
 
-    function prossimiGiorni(turni, mezzo, data) {       // i 6 giorni dopo la data scelta, a schede
+    function prossimiGiorni(turni, mezzo, data) {       // i 6 giorni dopo la data scelta, uno per riga
         const mio = new Map(turni.filter(x => x.motoscafo === mezzo).map(x => [x.data, x.turno]));
         const [y, m, d] = data.split('-').map(Number);
-        let schede = '';
+        let righe = '';
         for (let k = 1; k <= 6; k++) {
             const dt = new Date(y, m - 1, d + k), t = mio.get(isoData(dt));
             const cl = !t ? ' vuota' : /riposo|ferie|libero|malattia|assente/i.test(t) ? ' riposo' : '';
-            schede += `<div class="p-gg${cl}"><span class="p-d">${dt.toLocaleDateString('it-IT', { weekday: 'short' })}</span>` +
-                `<span class="p-n">${dt.getDate()}</span><b>${t ? esc(t) : '–'}</b></div>`;
+            righe += `<div class="p-gg${cl}"><span class="p-n">${dt.getDate()}</span>` +
+                `<span class="p-d">${dt.toLocaleDateString('it-IT', { weekday: 'long' })}</span><b>${t ? esc(t) : '\u2013'}</b></div>`;
         }
-        return `<div class="prossimi"><div class="pt">Prossimi giorni</div><div class="p-griglia">${schede}</div></div>`;
+        return `<div class="prossimi"><div class="pt">Prossimi giorni</div><div class="p-griglia">${righe}</div></div>`;
     }
 
     async function mostraArgos() {
@@ -565,36 +566,71 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     aggiornaBarra();
 
+    // ===== INSTALLAZIONE: invito ben visibile + guida passo per passo =====
     let promptInstall = null;
     const btnInstalla = document.getElementById('btnInstalla');
-    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInstall = e; btnInstalla.hidden = false; });
-    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    const safariDesktop = !ios && /safari/i.test(navigator.userAgent) && !/chrome|chromium|android|crios|fxios|edg/i.test(navigator.userAgent);
-    const giaInstallata = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
-    // Safari non permette un pulsante "Installa": si mostra una guida con i passaggi
+    const invito = document.getElementById('invitoInstalla');
+    const UA = navigator.userAgent;
+    const ios = /iphone|ipad|ipod/i.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const iosAltroBrowser = ios && /crios|fxios|edgios|opios/i.test(UA);
+    const android = /android/i.test(UA);
+    const safariDesktop = !ios && /safari/i.test(UA) && !/chrome|chromium|android|crios|fxios|edg/i.test(UA);
+    let giaInstallata = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+    const inst = (() => { try { return localStorage; } catch (e) { return null; } })();
+
+    function invitoRimandato() {
+        try { return Number(inst.getItem('invitoNascostoFino') || 0) > Date.now(); } catch (e) { return false; }
+    }
+    function aggiornaInstalla() {
+        const installabile = !giaInstallata && (!!promptInstall || ios || android || safariDesktop);
+        const mostraInvito = installabile && !invitoRimandato();
+        if (invito) invito.hidden = !mostraInvito;
+        btnInstalla.hidden = !installabile || mostraInvito;
+    }
     function mostraGuida() {
+        const iconaCondividi = '<svg class="guida-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+        let passi, freccia = false;
+        if (ios) {
+            passi = [
+                iosAltroBrowser ? 'Tocca il pulsante <b>Condividi</b> ' + iconaCondividi + ' nella barra degli indirizzi, in alto.'
+                                : 'Tocca il pulsante <b>Condividi</b> ' + iconaCondividi + ' in basso, al centro dello schermo.',
+                'Scorri la lista e tocca <b>Aggiungi alla schermata Home</b>.',
+                'Tocca <b>Aggiungi</b> in alto a destra. Fatto!'
+            ];
+            freccia = !iosAltroBrowser;
+        } else if (android) {
+            passi = ['Tocca i <b>tre puntini</b> \u22EE in alto a destra.', 'Tocca <b>Installa app</b> (oppure <b>Aggiungi a schermata Home</b>).', 'Conferma con <b>Installa</b>. Fatto!'];
+        } else {
+            passi = ['Nel menu <b>File</b> di Safari scegli <b>Aggiungi al Dock</b>.', 'Conferma con <b>Aggiungi</b>. Fatto!'];
+        }
         const m = document.createElement('div');
         m.className = 'guida';
-        const primo = ios
-            ? 'Tocca il pulsante <b>Condividi</b> (il quadrato con la freccia verso l\'alto) nella barra di Safari.'
-            : 'Nel menu <b>File</b> di Safari scegli <b>Aggiungi al Dock</b>.';
-        const secondo = ios ? '<li>Scorri e scegli <b>Aggiungi alla schermata Home</b>.</li><li>Tocca <b>Aggiungi</b>.</li>' : '<li>Conferma con <b>Aggiungi</b>.</li>';
-        m.innerHTML = '<div class="guida-box"><h4>Installa l\'app</h4><ol><li>' + primo + '</li>' + secondo + '</ol>' +
-            '<p>Troverai l\'icona <b>Motoscafi</b> insieme alle tue altre app.</p><button type="button">Ho capito</button></div>';
+        m.innerHTML = '<div class="guida-box"><h4>Metti l\'app sulla Home</h4><ol>' + passi.map(p => '<li><span>' + p + '</span></li>').join('') + '</ol>' +
+            '<p>Troverai l\'icona <b>Motoscafi</b> insieme alle tue altre app.' + (ios ? ' Se non vedi la voce, apri questa pagina con <b>Safari</b>.' : '') + '</p>' +
+            '<button type="button">Ho capito</button></div>' + (freccia ? '<div class="guida-freccia" aria-hidden="true">\u2193</div>' : '');
         m.addEventListener('click', e => { if (e.target === m || e.target.tagName === 'BUTTON') m.remove(); });
         document.body.appendChild(m);
     }
-    if ((ios || safariDesktop) && !giaInstallata) btnInstalla.hidden = false;
-    btnInstalla.addEventListener('click', async () => {
-        if (promptInstall) {
+    async function avviaInstallazione() {
+        if (promptInstall) {                       // Android/Chrome: finestra di installazione vera e propria
             promptInstall.prompt();
             try { await promptInstall.userChoice; } catch (e) { /* ignorato */ }
-            promptInstall = null; btnInstalla.hidden = true;
-        } else mostraGuida();
+            promptInstall = null; aggiornaInstalla();
+        } else mostraGuida();                      // iPhone e altri: la guida passo per passo
+    }
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInstall = e; aggiornaInstalla(); });
+    window.addEventListener('appinstalled', () => { giaInstallata = true; aggiornaInstalla(); });
+    btnInstalla.addEventListener('click', avviaInstallazione);
+    const invitoSi = document.getElementById('invitoSi'), invitoNo = document.getElementById('invitoNo');
+    if (invitoSi) invitoSi.addEventListener('click', avviaInstallazione);
+    if (invitoNo) invitoNo.addEventListener('click', () => {
+        try { inst.setItem('invitoNascostoFino', String(Date.now() + 7 * 24 * 3600 * 1000)); } catch (e) { /* ignorato */ }
+        aggiornaInstalla();
     });
-    window.addEventListener('appinstalled', () => { btnInstalla.hidden = true; });
     const suggerimento = document.getElementById('suggerimentoHome');
-    if (suggerimento) suggerimento.hidden = true;     // ora c'e' il pulsante con la guida
+    if (suggerimento) suggerimento.hidden = true;
+    aggiornaInstalla();
+    // ===== FINE INSTALLAZIONE =====
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { /* ignorato */ });
 
     apri(sezioneArgos);
@@ -822,7 +858,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 .map(f => fetch(f, { cache: 'reload' })));
         } catch (e) { /* si ricarica comunque */ }
         const url = new URL(window.location.href);
-        url.searchParams.set('v', Date.now());
+        url.searchParams.set('v', avvisoAggiornamento.dataset.nuova || Date.now());
         window.location.href = url.toString();
     }
 
@@ -836,6 +872,10 @@ document.addEventListener('DOMContentLoaded', function () {
                     infoAggiornamento.textContent = 'Dati aggiornati al ' + v.aggiornato;
                 }
                 const nuova = String(v.versione);
+                if (!VERSIONE_PAGINA) {      // primo avvio: prende per buona la versione del sito
+                    try { localStorage.setItem('vAsset', nuova); } catch (e) { /* ignorato */ }
+                    avvisoAggiornamento.style.display = 'none'; return;
+                }
                 if (nuova === VERSIONE_PAGINA) { avvisoAggiornamento.style.display = 'none'; return; }
                 avvisoAggiornamento.dataset.nuova = nuova;
                 let possoAuto = false;

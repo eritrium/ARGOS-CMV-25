@@ -160,14 +160,14 @@ button#verificaTutti { margin-bottom: 10px; }
 .risultato.nessuno .rt { background: transparent; border-top: 2px dashed var(--mut); color: var(--mut); font-family: "Barlow", system-ui, sans-serif; font-size: 1.15rem; font-weight: 700; }
 .risultato.nessuno .a-num { padding-bottom: 12px; }
 .prossimi { margin-top: 14px; }
-.p-griglia { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-@media (min-width: 560px) { .p-griglia { grid-template-columns: repeat(6, 1fr); } }
-.p-gg { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 8px 4px 10px; border-radius: 10px; background: var(--card2); text-align: center; }
-.p-d { font-size: .85rem; font-weight: 700; color: var(--mut); text-transform: capitalize; }
-.p-n { font-family: var(--f); font-size: 1.9rem; font-weight: 800; line-height: 1; }
-.p-gg b { margin-top: 4px; font-family: var(--f); font-size: 1.2rem; line-height: 1.1; font-weight: 800; overflow-wrap: anywhere; }
-.p-gg.riposo b, .p-gg.vuota b { color: var(--mut); font-weight: 600; }
-.p-gg.vuota { opacity: .6; }
+.p-griglia { display: grid; gap: 8px; }
+.p-gg { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; background: var(--card2); }
+.p-n { flex: none; width: 2.4rem; text-align: center; font-family: var(--f); font-size: 2.3rem; line-height: 1; font-weight: 800; }
+.p-d { flex: 1; min-width: 0; font-size: 1.15rem; font-weight: 700; color: var(--mut); }
+.p-d::first-letter { text-transform: uppercase; }
+.p-gg b { flex: none; text-align: right; font-family: var(--f); font-size: clamp(1.3rem, 5.6vw, 1.8rem); line-height: 1.05; font-weight: 800; white-space: nowrap; }
+.p-gg.riposo b { color: var(--mut); font-weight: 600; }
+.p-gg.vuota { opacity: .55; }
 .conteggio { text-align: left; font-family: var(--f); font-size: 1.15rem; font-weight: 800; margin: 6px 0; color: var(--oro-txt); }
 .legenda { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
 .chip { padding: 5px 12px; border-radius: 6px; font-size: .85rem; font-weight: 800; }
@@ -202,7 +202,7 @@ tr.senza-prezzo td { opacity: .4; }
 .suppl span { display: inline-block; background: var(--card2); border-radius: 6px; padding: 6px 12px; margin: 3px; font-size: .95rem; }
 .suppl b { color: var(--oro-txt); }
 .prossimi { margin-top: 14px; padding: 12px; background: var(--card); border: 2px solid var(--line); border-radius: 12px; }
-.prossimi .pt { color: var(--mut); font-size: .95rem; font-weight: 700; margin-bottom: 8px; }
+.prossimi .pt { color: var(--txt); font-family: var(--f); font-size: 1.5rem; font-weight: 800; margin-bottom: 8px; }
 .prossimi td { padding: 10px 8px; }
 .prossimi td:first-child { text-align: left; color: var(--mut) !important; text-transform: capitalize; }
 .prossimi td:last-child { font-family: var(--f); font-size: 1.3rem; font-weight: 800; }
@@ -237,12 +237,29 @@ tr.senza-prezzo td { opacity: .4; }
 .campo-apt-barca { font-family: var(--f); font-size: 3rem; font-weight: 800; color: var(--txt); line-height: 1.05; }
 .campo-apt-vuoto { margin-top: 4px; font-size: .9rem; color: var(--alert); }
 
-/* ---------- guida installazione ---------- */
-.guida { position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, .75); display: flex; align-items: center; justify-content: center; padding: 16px; }
-.guida-box { background: var(--card); color: var(--txt); border: 2px solid var(--line); border-top: 8px solid var(--oro); border-radius: 14px; padding: 20px; max-width: 420px; width: 100%; }
-.guida-box ol { margin: 0 0 10px 20px; line-height: 1.55; }
-.guida-box p { margin-bottom: 14px; color: var(--mut); }
-.guida-box button { width: 100%; padding: 14px; font-family: var(--f); font-size: 1.2rem; font-weight: 800; border: 0; border-radius: 10px; background: var(--oro); color: var(--ink); }
+/* ---------- invito a installare e guida ---------- */
+.invito { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center; margin-bottom: 12px; padding: 14px; border-radius: 14px; background: var(--card); border: 2px solid var(--line); border-left: 10px solid var(--oro); box-shadow: 0 4px 0 var(--hard); }
+.invito[hidden] { display: none; }
+.invito-ico { width: 56px; height: 56px; border-radius: 13px; box-shadow: 0 2px 0 var(--hard); }
+.invito-testo { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.invito-testo b { font-family: var(--f); font-size: 1.55rem; line-height: 1.05; font-weight: 800; }
+.invito-testo span { color: var(--mut); font-size: .95rem; line-height: 1.3; font-weight: 600; }
+.invito #invitoSi { grid-column: 1 / -1; margin-top: 6px; padding: 14px; border: 0; border-radius: 10px; background: var(--oro); color: #111; font-family: var(--f); font-size: 1.5rem; font-weight: 800; box-shadow: 0 4px 0 var(--hard); }
+.invito #invitoSi:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--hard); }
+.invito-no { grid-column: 1 / -1; justify-self: center; padding: 8px 16px; border: 0; background: transparent; color: var(--mut); font-size: 1rem; font-weight: 700; text-decoration: underline; }
+#btnInstalla { background: var(--oro); border-color: var(--oro); color: #111; }
+.guida { position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, .8); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.guida-box { background: var(--card); color: var(--txt); border: 2px solid var(--line); border-top: 8px solid var(--oro); border-radius: 14px; padding: 18px; max-width: 420px; width: 100%; }
+.guida-box h4 { font-size: 1.8rem; margin-bottom: 12px; }
+.guida-box ol { list-style: none; counter-reset: p; display: grid; gap: 10px; margin: 0 0 12px; }
+.guida-box li { counter-increment: p; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; background: var(--card2); font-size: 1.1rem; line-height: 1.3; }
+.guida-box li::before { content: counter(p); flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--oro); color: #111; font-family: var(--f); font-size: 1.5rem; font-weight: 800; }
+.guida-box li span { flex: 1; min-width: 0; }
+.guida-ic { width: 1.3em; height: 1.3em; vertical-align: -.3em; }
+.guida-box p { margin-bottom: 14px; color: var(--mut); line-height: 1.4; }
+.guida-box button { width: 100%; padding: 14px; font-family: var(--f); font-size: 1.5rem; font-weight: 800; border: 0; border-radius: 10px; background: var(--oro); color: #111; }
+.guida-freccia { position: fixed; z-index: 101; left: 0; right: 0; bottom: calc(8px + env(safe-area-inset-bottom)); text-align: center; font-size: 3.4rem; line-height: 1; color: var(--oro); pointer-events: none; animation: rimbalza 1s ease-in-out infinite; }
+@keyframes rimbalza { 50% { transform: translateY(10px); } }
 
 /* ---------- barra in basso: tre tasti, tre colori ---------- */
 .nav { position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(3, 1fr); background: #000000; padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -6px 20px rgba(0, 0, 0, .4); border-top: 1px solid var(--line); }
