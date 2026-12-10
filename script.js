@@ -1,6 +1,6 @@
 // ===== VERSIONE DELLA PAGINA =====
 // Quando aggiorni il sito, cambia questo numero e quello in version.json (devono essere uguali)
-const VERSIONE_PAGINA = "29";
+const VERSIONE_PAGINA = "30";
 
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -813,6 +813,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const infoAggiornamento = document.getElementById('infoAggiornamento');
 
     async function applicaAggiornamento() {
+        try { localStorage.setItem('tentativoAgg', avvisoAggiornamento.dataset.nuova || ''); } catch (e) { /* ignorato */ }
         avvisoAggiornamento.textContent = 'Aggiornamento in corso...';
         avvisoAggiornamento.style.display = 'block';
         try {
@@ -836,12 +837,17 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
                 const nuova = String(v.versione);
                 if (nuova === VERSIONE_PAGINA) { avvisoAggiornamento.style.display = 'none'; return; }
+                avvisoAggiornamento.dataset.nuova = nuova;
                 let possoAuto = false;
                 try {
                     if (localStorage.getItem('autoAgg') !== nuova) { localStorage.setItem('autoAgg', nuova); possoAuto = true; }
                 } catch (e) { /* senza memoria locale niente automatico: evita ricariche a ripetizione */ }
                 if (auto && possoAuto) { applicaAggiornamento(); return; }
-                avvisoAggiornamento.textContent = '\u21BB Nuova versione disponibile \u2013 TOCCA QUI PER AGGIORNARE';
+                let tentato = '';
+                try { tentato = localStorage.getItem('tentativoAgg') || ''; } catch (e) { /* ignorato */ }
+                avvisoAggiornamento.textContent = tentato === nuova
+                    ? 'Aggiornamento non riuscito (app ' + VERSIONE_PAGINA + ', sito ' + nuova + '). Chiudi e riapri l\'app, poi tocca qui.'
+                    : '\u21BB Nuova versione disponibile \u2013 TOCCA QUI PER AGGIORNARE (' + VERSIONE_PAGINA + ' \u2192 ' + nuova + ')';
                 avvisoAggiornamento.style.display = 'block';
             })
             .catch(() => { /* offline: nessun avviso */ });
