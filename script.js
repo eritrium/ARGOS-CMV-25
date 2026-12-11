@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', function () {
     let tokenArgos = 0;
     Array.from(motoscafoSelect.options).map(o => o.value).filter(Boolean).forEach(n => {
         const b = document.createElement('button');
-        b.type = 'button'; b.className = 'num-btn'; b.textContent = n; b.dataset.n = n;
+        b.type = 'button'; b.className = /^N/i.test(n) ? 'num-btn n' : 'num-btn'; b.textContent = n; b.dataset.n = n;
         b.addEventListener('click', () => { scelta = n; mostraArgos(); });
         grigliaNum.appendChild(b);
     });
@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const stato = !turno ? 'nessuno' : /riposo|ferie|libero|malattia|assente/i.test(turno) ? 'riposo' : '';
         const sp = turno ? spezzaTurno(turno) : null;
         return `<div class="risultato ${stato}"><div class="a-top"><span>${quando}</span>${chip ? `<i class="r-chip">${chip}</i>` : ''}</div>` +
-            `<div class="a-num"><small>Motoscafo</small><b>${esc(mezzo)}</b></div>` +
+            `<div class="a-num${/^N/i.test(mezzo) ? ' n' : ''}"><small>Motoscafo</small><b>${esc(mezzo)}</b></div>` +
             `<div class="rt">${sp ? esc(sp.main) + (sp.extra ? `<small>${esc(sp.extra)}</small>` : '') : 'Nessun turno per questo motoscafo'}</div></div>`;
     }
 
@@ -506,17 +506,65 @@ document.addEventListener('DOMContentLoaded', function () {
             if (visibili.length === 1) visibili[0].click();
         }
     }
+    // ===== MICROFONO: tasto grande, stato chiaro, "Ho capito", messaggi d'errore =====
     document.querySelectorAll('.mic').forEach(btn => {
-        if (!SR) { btn.style.display = 'none'; return; }
+        const box = btn.closest('.voce');
+        const stato = box && box.querySelector('.voce-stato');
+        const etichetta = btn.querySelector('.mic-t');
+        const testoBase = etichetta ? etichetta.textContent : '';
+        const messaggio = (testo, tipo) => {
+            if (!stato) return;
+            stato.textContent = testo; stato.className = 'voce-stato' + (tipo ? ' ' + tipo : ''); stato.hidden = !testo;
+        };
+        let memoria = null; try { memoria = localStorage; } catch (e) { /* ignorato */ }
+        if (!SR) {
+            btn.disabled = true;
+            if (etichetta) etichetta.textContent = 'Voce non disponibile';
+            messaggio('Questo browser non supporta la ricerca vocale. Prova con Chrome o Safari.', 'err');
+            return;
+        }
+        let primaVolta = false; try { primaVolta = !memoria.getItem('vocePresentata'); } catch (e) { /* ignorato */ }
+        if (primaVolta) messaggio('Novità: puoi cercare anche a voce. Se il telefono lo chiede, tocca «Consenti».', 'tip');
+        const ERRORI = {
+            'not-allowed': 'Il microfono non è autorizzato. Consentilo nelle impostazioni del browser e riprova.',
+            'service-not-allowed': 'Il microfono non è autorizzato. Consentilo nelle impostazioni del browser e riprova.',
+            'no-speech': 'Non ti ho sentito. Tocca e riprova.',
+            'audio-capture': 'Non trovo il microfono del telefono.',
+            'network': 'Per la ricerca vocale serve la connessione a internet.'
+        };
+        let attivo = null;
         btn.addEventListener('click', () => {
-            const r = new SR();
+            if (attivo) { attivo.stop(); return; }              // secondo tocco: smette di ascoltare
+            try { memoria.setItem('vocePresentata', '1'); } catch (e) { /* ignorato */ }
+            const r = new SR(); attivo = r;
+            let esito = 'niente';
             r.lang = 'it-IT'; r.interimResults = false; r.maxAlternatives = 4;
-            btn.classList.add('ascolta');
-            r.onresult = e => applicaVoce(btn.dataset.per, Array.from(e.results[0]).map(a => a.transcript));
-            r.onerror = r.onend = () => btn.classList.remove('ascolta');
-            try { r.start(); } catch (e) { btn.classList.remove('ascolta'); }
+            r.onresult = e => {
+                const alt = Array.from(e.results[0]).map(a => a.transcript);
+                esito = 'ok';
+                messaggio('Ho capito: «' + alt[0] + '»', 'ok');
+                applicaVoce(btn.dataset.per, alt);
+            };
+            r.onerror = e => {
+                esito = 'errore';
+                if (e.error !== 'aborted') messaggio(ERRORI[e.error] || 'Non ho capito. Tocca e riprova.', 'err');
+            };
+            r.onend = () => {
+                attivo = null;
+                btn.classList.remove('ascolta');
+                if (etichetta) etichetta.textContent = testoBase;
+                if (esito === 'niente') messaggio('Non ti ho sentito. Tocca e riprova.', 'err');
+            };
+            try {
+                r.start();
+                btn.classList.add('ascolta');
+                if (etichetta) etichetta.textContent = 'Ti ascolto… parla';
+                messaggio('');
+                if (navigator.vibrate) navigator.vibrate(30);
+            } catch (e) { attivo = null; messaggio('Non riesco ad avviare il microfono. Riprova.', 'err'); }
         });
     });
+    // ===== FINE MICROFONO =====
     window.__voce = { paroleANumero, candidatoMotoscafo, applicaVoce, parseData, comandoArgos, comandoServizi };   // solo per le prove
 
     const btnToggleArgos = document.getElementById('toggleArgos');

@@ -30,8 +30,10 @@
     --viola-bg: #e6c6f0;  --viola-tx: #4a148c;
 }
 /* il colore della sezione aperta (senza JavaScript) */
+/* il bottone del microfono prende il colore della sezione, ma non e' mai giallo */
+body { --mic: var(--sez); }
 body:has(#sezioneSaluteApt[style*="block"]) { --sez: #2dc596; }
-body:has(#sezioneTariffe[style*="block"]) { --sez: #f4b400; }
+body:has(#sezioneTariffe[style*="block"]) { --sez: #f4b400; --mic: #38a8e8; }
 
 /* ---------- base ---------- */
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -116,23 +118,40 @@ select, input[type="date"], input#filtroMotoscafo, input#filtroHotel {
 input::placeholder { color: var(--mut); }
 input#filtroMotoscafo:focus, input#filtroHotel:focus { border-color: var(--sez); outline: none; }
 #motoscafo, #hotelSelect { display: none; }
-.mic { width: 100%; padding: 13px 10px; margin-bottom: 10px; font-size: 1rem; font-weight: 700; color: var(--txt); background: transparent; border: 2px dashed var(--mut); border-radius: 10px; }
-.mic.ascolta { background: #c62828; border: 2px solid #ff8a80; color: #fff; animation: pulsa 1s infinite; }
-.hint-voce, .hint { color: var(--mut); font-size: .85rem; padding: 6px 4px; }
+.voce { margin-bottom: 12px; }
+.mic { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; padding: 15px 10px; border: 0; border-radius: 12px; background: var(--mic); color: var(--ink); font-family: var(--f); font-size: 1.7rem; font-weight: 800; box-shadow: 0 4px 0 var(--hard); }
+.mic:disabled { background: var(--card2); color: var(--mut); font-size: 1.15rem; box-shadow: none; cursor: default; }
+.mic.ascolta { background: #c62828; color: #fff; animation: ascolto 1.2s ease-out infinite; }
+@keyframes ascolto { 0% { box-shadow: 0 4px 0 var(--hard), 0 0 0 0 rgba(198, 40, 40, .6); } 100% { box-shadow: 0 4px 0 var(--hard), 0 0 0 14px rgba(198, 40, 40, 0); } }
+.mic-barre { display: none; align-items: center; gap: 3px; height: 1.4rem; margin-left: 8px; }
+.mic.ascolta .mic-barre { display: inline-flex; }
+.mic-barre u { width: 4px; height: 30%; border-radius: 2px; background: currentColor; text-decoration: none; animation: barre .8s ease-in-out infinite; }
+.mic-barre u:nth-child(2) { animation-delay: .15s; } .mic-barre u:nth-child(3) { animation-delay: .3s; } .mic-barre u:nth-child(4) { animation-delay: .45s; }
+@keyframes barre { 50% { height: 100%; } }
+.voce-esempi { margin-top: 8px; color: var(--mut); font-size: 1rem; line-height: 1.5; font-weight: 600; text-align: center; }
+.voce-esempi b { color: var(--txt); white-space: nowrap; }
+.voce-stato { margin-top: 8px; padding: 10px 12px; border-radius: 10px; background: var(--card2); font-size: 1.05rem; line-height: 1.35; font-weight: 700; text-align: center; }
+.voce-stato[hidden] { display: none; }
+.voce-stato.ok { border-left: 6px solid #2dc596; text-align: left; }
+.voce-stato.err { background: transparent; border: 2px dashed var(--alert); color: var(--alert); }
+.voce-stato.tip { background: var(--mic); color: var(--ink); }
+.hint { color: var(--mut); font-size: .85rem; padding: 6px 4px; }
 
 /* ---------- targhe numero (ARGOS) e hotel ---------- */
 .griglia-num { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 10px; margin: 12px 0; }
 .num-btn {
-    height: 66px; padding: 0; border: 0; border-radius: 8px; background: var(--plate); color: var(--plate-ink);
+    height: 66px; padding: 0; border: 0; border-radius: 8px; background: var(--oro); color: #111;
     font-family: var(--f); font-size: 2.3rem; font-weight: 800; letter-spacing: .01em; box-shadow: 0 4px 0 var(--hard);
 }
+.num-btn.n { background: #17803d; color: #fff; }
+.num-btn.attivo { box-shadow: 0 0 0 4px var(--txt), 0 4px 0 var(--hard); }
 .hotel-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0; }
 @media (min-width: 600px) { .hotel-grid { grid-template-columns: repeat(3, 1fr); } }
 .hotel-btn {
     padding: 15px 12px; text-align: left; font-family: var(--f); font-size: 1.15rem; font-weight: 800; color: var(--txt);
     background: var(--card2); border: 0; border-left: 8px solid var(--sez); border-radius: 8px; box-shadow: 0 4px 0 var(--hard);
 }
-.num-btn.attivo, .hotel-btn.attivo, .seg button.attivo, button#verificaTutti.attivo { background: var(--sez); color: var(--ink); border-color: var(--ink); }
+.hotel-btn.attivo, .seg button.attivo, button#verificaTutti.attivo { background: var(--sez); color: var(--ink); border-color: var(--ink); }
 
 /* ---------- pulsanti azione ---------- */
 button#verificaTutti, button#condividiEntrambe, .btn-condividi {
@@ -154,8 +173,9 @@ button#verificaTutti { margin-bottom: 10px; }
 .r-chip { flex: none; padding: 4px 12px; border-radius: 6px; background: var(--sez); color: var(--ink); font-style: normal; font-family: system-ui, sans-serif; font-size: .95rem; font-weight: 800; }
 .a-num { text-align: center; padding: 0 12px 16px; }
 .a-num small { display: block; margin-bottom: 6px; font-family: var(--f); font-size: 2.1rem; line-height: 1; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--txt); }
-.a-num b { display: inline-block; padding: 8px 32px 0; border-radius: 14px; background: var(--plate); color: var(--plate-ink); box-shadow: 0 5px 0 var(--hard); font-family: var(--f); font-size: clamp(5.5rem, 28vw, 8rem); line-height: .92; font-weight: 800; }
-.risultato .rt { display: block; padding: 12px 8px; background: var(--sez); color: var(--ink); text-align: center; font-family: var(--f); font-size: clamp(2.2rem, 11vw, 3.4rem); line-height: 1.1; font-weight: 800; }
+.a-num b { display: inline-block; padding: 8px 32px 0; border-radius: 14px; background: var(--oro); color: #111; box-shadow: 0 5px 0 var(--hard); font-family: var(--f); font-size: clamp(5.5rem, 28vw, 8rem); line-height: .92; font-weight: 800; }
+.a-num.n b { background: #17803d; color: #fff; }
+.risultato .rt { display: block; padding: 12px 8px; background: var(--card2); color: var(--txt); text-align: center; font-family: var(--f); font-size: clamp(2.2rem, 11vw, 3.4rem); line-height: 1.1; font-weight: 800; }
 .risultato .rt small { display: block; margin-top: 2px; font-family: var(--f); font-size: .5em; line-height: 1.1; font-weight: 700; opacity: .8; }
 .risultato.riposo .rt { background: var(--card2); color: var(--mut); }
 .risultato.nessuno .rt { background: transparent; border-top: 2px dashed var(--mut); color: var(--mut); font-family: "Barlow", system-ui, sans-serif; font-size: 1.15rem; font-weight: 700; }

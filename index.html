@@ -127,9 +127,13 @@
 
             <input type="date" id="dataMotoscafo" hidden>
 
-            <input type="text" id="filtroMotoscafo" placeholder="Cerca il numero (es. 15)" autocomplete="off">
+            <div class="voce">
+                <button type="button" class="mic mic-largo" data-per="filtroMotoscafo"><span class="mic-t">Tocca e parla</span><i class="mic-barre" aria-hidden="true"><u></u><u></u><u></u><u></u></i></button>
+                <div class="voce-esempi">Di' ad esempio: <b>«44 domani»</b> · <b>«venticinque oggi»</b> · <b>«tredici 20 dicembre»</b></div>
+                <div class="voce-stato" aria-live="polite" hidden></div>
+            </div>
 
-            <button type="button" class="mic mic-largo" data-per="filtroMotoscafo">Dì «tredici domani»</button>
+            <input type="text" id="filtroMotoscafo" placeholder="Cerca il numero (es. 15)" autocomplete="off">
 
             <button id="verificaTutti" type="button">Tutti i motoscafi</button>
 
@@ -143,8 +147,11 @@
         <div class="section-box">
             <input type="date" id="dataServizio" hidden>
 
-            <button type="button" class="mic mic-largo" data-per="servizi">Dì «apt domani»</button>
-
+            <div class="voce">
+                <button type="button" class="mic mic-largo" data-per="servizi"><span class="mic-t">Tocca e parla</span><i class="mic-barre" aria-hidden="true"><u></u><u></u><u></u><u></u></i></button>
+                <div class="voce-esempi">Di' ad esempio: <b>«apt domani»</b> · <b>«salute oggi»</b> · <b>«tutte e due dopodomani»</b></div>
+                <div class="voce-stato" aria-live="polite" hidden></div>
+            </div>
             <div class="seg" id="segServizio">
                 <button type="button" data-s="APT">APT</button>
                 <button type="button" data-s="SALUTE">SALUTE</button>
@@ -193,8 +200,11 @@
                 <option value="RIALTO">RIALTO</option>
             </select>
 
-            <button type="button" class="mic mic-largo" data-per="filtroHotel">Dì «Gritti»</button>
-
+            <div class="voce">
+                <button type="button" class="mic mic-largo" data-per="filtroHotel"><span class="mic-t">Tocca e parla</span><i class="mic-barre" aria-hidden="true"><u></u><u></u><u></u><u></u></i></button>
+                <div class="voce-esempi">Di' ad esempio: <b>«Gritti»</b> · <b>«Danieli»</b> · <b>«Excelsior»</b></div>
+                <div class="voce-stato" aria-live="polite" hidden></div>
+            </div>
             <input type="text" id="filtroHotel" placeholder="Cerca l'hotel (es. gri)" autocomplete="off">
             <div id="grigliaHotel" class="hotel-grid"></div>
 
