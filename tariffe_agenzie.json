@@ -1,0 +1,1833 @@
+{
+ "aggiornato": "10/12/2026",
+ "listini": {
+  "standard": {
+   "nome": "Listino standard",
+   "portata": "Portata massima 10 persone e 10 bagagli",
+   "tratte": [
+    {
+     "n": "1",
+     "da": "P.le Roma, Ferrovia, Rialto o Zattere",
+     "a": "Centro Città",
+     "prezzo": 72,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "2",
+     "da": "Tronchetto o Santa Marta",
+     "a": "Centro Città",
+     "prezzo": 88,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "3",
+     "da": "Porto (Terminal 103 o Terminal San Basilio)",
+     "a": "Centro Città",
+     "prezzo": 94,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "4",
+     "da": "Terminal Fusina",
+     "a": "Centro Città",
+     "prezzo": 190,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "5",
+     "da": "San Marco Area **",
+     "a": "Lido-Excelsior/Casinò o San Nicolò",
+     "prezzo": 92,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "5a",
+     "da": "San Marco Area ** (Giudecca, Hotel Hilton incl.)",
+     "a": "Rio Cannaregio, San Marcuola, Ca' D'Oro, San Stae, Rialto Mercato",
+     "prezzo": 90,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "5b",
+     "da": "Lido S.M.Elisabetta, H.Excelsior, S.Clemente, Sacca Sessola (J W Marriott)",
+     "a": "Rio Cannaregio, San Marcuola, Ca' D'Oro, San Stae, Rialto Mercato",
+     "prezzo": 110,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "6",
+     "da": "Piazzale Roma, Ferrovia S.Lucia, Lido S.M.Elisabetta o Tronchetto",
+     "a": "San Clemente o Sacca Sessola",
+     "prezzo": 97,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "7",
+     "da": "San Marco Area **",
+     "a": "Lido S.M.Elisabetta o San Clemente o Sacca Sessola",
+     "prezzo": 92,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "8",
+     "da": "San Marco Area **",
+     "a": "Alberoni (o Punta Sabbioni)",
+     "prezzo": 185,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "8a",
+     "da": "Piazzale Roma (o Rialto Area)",
+     "a": "Alberoni (o Punta Sabbioni)",
+     "prezzo": 200,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "9",
+     "da": "San Marco Area ** (o Rialto Area o Piazzale Roma Area)",
+     "a": "Murano (o Fond.ta Nuove o Misericordia)",
+     "prezzo": 97,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "10",
+     "da": "San Clemente o Lido (S.M.Elisabetta-Excelsior) o S. Sessola (J W M) o Giudecca (H.Hilton)",
+     "a": "Murano (o Fond.ta Nuove o Misericordia)",
+     "prezzo": 115,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "11",
+     "da": "San Marco Area ** (o Rialto Area o Piazzale Roma Area)",
+     "a": "Burano o Torcello o S. Giuliano",
+     "prezzo": 190,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "12",
+     "da": "Piazzale Roma",
+     "a": "Ferrovia",
+     "prezzo": 65,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "13",
+     "da": "Lido (H.Excelsior), S.Clemente, Sacca Sessola (J W Marriott)",
+     "a": "Burano o Torcello",
+     "prezzo": 200,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "14",
+     "da": "San Marco Area ** (o Rialto Area o Piazzale Roma Area o Hilton)",
+     "a": "Laguna Palace",
+     "prezzo": 240,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "15",
+     "da": "Aeroporto M. Polo",
+     "a": "Centro Città",
+     "prezzo": 145,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "16",
+     "da": "Aeroporto M. Polo",
+     "a": "Lido S.M.Elisabetta o S.Nicolò o S. Servolo",
+     "prezzo": 150,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "17",
+     "da": "Aeroporto M. Polo",
+     "a": "Hilton",
+     "prezzo": 155,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "18",
+     "da": "Aeroporto M. Polo",
+     "a": "Porto (Terminal 103 o Terminal San Basilio)",
+     "prezzo": 160,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "19",
+     "da": "Aeroporto M. Polo",
+     "a": "Lido (Palazzo Del Cinema o Hotel Excelsior)",
+     "prezzo": 165,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "20",
+     "da": "Aeroporto M. Polo",
+     "a": "San Clemente o Sacca Sessola (J W Marriott)",
+     "prezzo": 165,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "21",
+     "da": "Aeroporto M. Polo",
+     "a": "Torcello o Burano",
+     "prezzo": 215,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "22",
+     "da": "Torcello o Burano",
+     "a": "Aeroporto M. Polo",
+     "prezzo": 235,
+     "pax": 13,
+     "bag": 5
+    }
+   ],
+   "supplementi": [
+    {
+     "testo": "Prolungamento delle tratte 1, 2, 3 o 4 da Hotel Danieli (no Stazio Taxi) a Ponte Veneta Marina (incluso Hotel Cipriani), o viceversa",
+     "importo": 15
+    },
+    {
+     "testo": "Prolungamento delle tratte 1, 2, 3 o 4 da Giardini a Lido S. M. Elisabetta (incluso S. Servolo), o viceversa",
+     "importo": 25
+    },
+    {
+     "testo": "Prolungamento delle tratte 1, 2, 3 o 4 fino a Lido Excelsior, San Nicolò, Arsenale (Darsena Grande o Tese), Certosa, San Pietro di Castello o San Lazzaro (Armeni)",
+     "importo": 30
+    },
+    {
+     "testo": "Deviazione delle tratte 1, 2, 5, 9, 14 o 15 via Canal Grande (dalle 15:00, o dalle 12:00 se con inizio o fine presso un terminal)",
+     "importo": 55
+    },
+    {
+     "testo": "Deviazione via Canal Grande per le altre tratte",
+     "importo": "da concordare"
+    },
+    {
+     "testo": "Deviazione per causa di forza maggiore (alta/bassa marea o provvedimenti amministrativi)",
+     "importo": 10
+    },
+    {
+     "testo": "Fermata nella stessa zona",
+     "importo": 25
+    },
+    {
+     "testo": "Fermata in zona diversa",
+     "importo": 40
+    }
+   ],
+   "oraria": [
+    {
+     "testo": "Fino a un'ora, non frazionabile",
+     "prezzo": 155,
+     "extra": 13
+    }
+   ],
+   "notturno": "Servizio notturno dalle 22:00 alle 07:00: maggiorazione del 15%",
+   "note": [
+    "Gruppi trasferiti con più mezzi: la quotazione si calcola ripartendo i passeggeri in parti uguali su ogni motoscafo. I motoscafi impiegati garantiscono a tutti il posto a sedere al coperto in caso di maltempo (freddo, pioggia, vento eccessivo, nebbia).",
+    "Sosta: ogni 5 minuti successivi ai primi 10 di franchigia, EUR 10.",
+    "Nel conteggio dei bagagli sono inclusi anche quelli a mano.",
+    "Servizio notturno: per i servizi svolti o iniziati dalle 22:00 alle 23:59 e dalle 05:01 alle 06:59 sovrapprezzo di EUR 15 per ogni motoscafo; dalle 00:00 alle 05:00 sovrapprezzo di EUR 30 per ogni motoscafo.",
+    "Approdi privati degli hotel (e altri punti di imbarco/sbarco nei canali vicini): Abadessa, Ad Place, Ai Cavalieri, Ai Reali, All'Angelo, Anastasia, Aqua Palace, Ateneo, Becher, Bonvecchiati, Bonvecchiati Palace, Ca'del Campo, Ca'dei Conti, Ca'D'Oro, Canaletto, Cavalletto, Casa Verardo, Colombina (Locanda Remedio), Concordia, Corte Grimani, Centauro, Da Bruno, Diana, Donà Palace, Duodo Palace, Firenze, Gallini, La Fenice, Lisbona, Locanda Orseolo, Kette, Montecarlo, Panada, Ponte dei Sospiri, Ponte Malvasia, Ruzzini, San Moisè, San Zulian, S.Marina, Saturnia, Scandinavia, Serenissima, Splendid, Una, Violino D'Oro. Per le difficili condizioni di transito si paga una differenza di EUR 40.",
+    "Servizi non contemplati in queste tariffe: da concordare di volta in volta con la Direzione.",
+    "Il tragitto è inteso per la via più breve.",
+    "Passeggeri trasportabili nel periodo invernale: massimo 10 per motoscafo.",
+    "Il transito nei piccoli canali è possibile solo quando le condizioni di marea lo consentono.",
+    "Tasse di imbarco/sbarco non comprese negli approdi che le prevedono: Terminal Crociere (Molo 103) e San Basilio, EUR 6 per motoscafo a toccata.",
+    "Periodi particolari (Biennale, Mostra del Cinema, Redentore, ecc.) o servizi particolari in orario notturno: quotazione da concordare con la Direzione.",
+    "Area San Marco (**): dal Ponte dell'Accademia al Ponte Veneta Marina, incluse le Zitelle e l'isola di San Giorgio Maggiore. Area Rialto: dall'Accademia al Ponte di Rialto (lato Rialto «Cerva»)."
+   ]
+  },
+  "italian_escapades": {
+   "nome": "Listino Italian Escapades",
+   "portata": "Portata massima 10 persone e 10 bagagli",
+   "tratte": [
+    {
+     "n": "1",
+     "da": "P.le Roma, Ferrovia, Rialto o Zattere",
+     "a": "Centro Città",
+     "prezzo": 80,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "2",
+     "da": "Tronchetto o Santa Marta",
+     "a": "Centro Città",
+     "prezzo": 90,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "3",
+     "da": "Porto (Terminal 103 o Terminal San Basilio)",
+     "a": "Centro Città",
+     "prezzo": 100,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "4",
+     "da": "Terminal Fusina",
+     "a": "Centro Città",
+     "prezzo": 200,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "5",
+     "da": "San Marco Area **",
+     "a": "Lido-Excelsior/Casinò o San Nicolò",
+     "prezzo": 90,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "5a",
+     "da": "San Marco Area ** (Giudecca, Hotel Hilton incl.)",
+     "a": "Rio Cannaregio, San Marcuola, Ca' D'Oro, San Stae, Rialto Mercato",
+     "prezzo": 90,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "5b",
+     "da": "Lido S.M.Elisabetta, H.Excelsior, S.Clemente, Sacca Sessola (J W Marriott)",
+     "a": "Rio Cannaregio, San Marcuola, Ca' D'Oro, San Stae, Rialto Mercato",
+     "prezzo": 110,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "6",
+     "da": "Piazzale Roma, Ferrovia S.Lucia, Lido S.M.Elisabetta o Tronchetto",
+     "a": "San Clemente o Sacca Sessola",
+     "prezzo": 100,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "7",
+     "da": "San Marco Area **",
+     "a": "Lido S.M.Elisabetta o San Clemente o Sacca Sessola",
+     "prezzo": 85,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "8",
+     "da": "San Marco Area **",
+     "a": "Alberoni (o Punta Sabbioni)",
+     "prezzo": 185,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "8a",
+     "da": "Piazzale Roma (o Rialto Area)",
+     "a": "Alberoni (o Punta Sabbioni)",
+     "prezzo": 200,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "9",
+     "da": "San Marco Area ** (o Rialto Area o Piazzale Roma Area)",
+     "a": "Murano (o Fond.ta Nuove o Misericordia)",
+     "prezzo": 97,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "10",
+     "da": "San Clemente o Lido (S.M.Elisabetta-Excelsior) o S. Sessola (J W M) o Giudecca (H.Hilton)",
+     "a": "Murano (o Fond.ta Nuove o Misericordia)",
+     "prezzo": 115,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "11",
+     "da": "San Marco Area ** (o Rialto Area o Piazzale Roma Area)",
+     "a": "Burano o Torcello o S. Giuliano",
+     "prezzo": 190,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "12",
+     "da": "Piazzale Roma",
+     "a": "Ferrovia",
+     "prezzo": 65,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "13",
+     "da": "Lido (H.Excelsior), S.Clemente, Sacca Sessola (J W Marriott)",
+     "a": "Burano o Torcello",
+     "prezzo": 200,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "14",
+     "da": "San Marco Area ** (o Rialto Area o Piazzale Roma Area o Hilton)",
+     "a": "Laguna Palace",
+     "prezzo": 240,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "15",
+     "da": "Aeroporto M. Polo",
+     "a": "Centro Città",
+     "prezzo": 145,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "16",
+     "da": "Aeroporto M. Polo",
+     "a": "Lido S.M.Elisabetta o S.Nicolò o S. Servolo",
+     "prezzo": 150,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "17",
+     "da": "Aeroporto M. Polo",
+     "a": "Hilton",
+     "prezzo": 155,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "18",
+     "da": "Aeroporto M. Polo",
+     "a": "Porto (Terminal 103 o Terminal San Basilio)",
+     "prezzo": 160,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "19",
+     "da": "Aeroporto M. Polo",
+     "a": "Lido (Palazzo Del Cinema o Hotel Excelsior)",
+     "prezzo": 165,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "20",
+     "da": "Aeroporto M. Polo",
+     "a": "San Clemente o Sacca Sessola (J W Marriott)",
+     "prezzo": 165,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "21",
+     "da": "Aeroporto M. Polo",
+     "a": "Torcello o Burano",
+     "prezzo": 215,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "22",
+     "da": "Torcello o Burano",
+     "a": "Aeroporto M. Polo",
+     "prezzo": 235,
+     "pax": 13,
+     "bag": 5
+    }
+   ],
+   "supplementi": [
+    {
+     "testo": "Prolungamento delle tratte 1, 2, 3 o 4 da Hotel Danieli (no Stazio Taxi) a Ponte Veneta Marina (incluso Hotel Cipriani), o viceversa",
+     "importo": 15
+    },
+    {
+     "testo": "Prolungamento delle tratte 1, 2, 3 o 4 da Giardini a Lido S. M. Elisabetta (incluso S. Servolo), o viceversa",
+     "importo": 25
+    },
+    {
+     "testo": "Prolungamento delle tratte 1, 2, 3 o 4 fino a Lido Excelsior, San Nicolò, Arsenale (Darsena Grande o Tese), Certosa, San Pietro di Castello o San Lazzaro (Armeni)",
+     "importo": 30
+    },
+    {
+     "testo": "Deviazione delle tratte 1, 2, 5, 9, 14 o 15 via Canal Grande (dalle 15:00, o dalle 12:00 se con inizio o fine presso un terminal)",
+     "importo": 55
+    },
+    {
+     "testo": "Deviazione via Canal Grande per le altre tratte",
+     "importo": "da concordare"
+    },
+    {
+     "testo": "Deviazione per causa di forza maggiore (alta/bassa marea o provvedimenti amministrativi)",
+     "importo": 10
+    },
+    {
+     "testo": "Fermata nella stessa zona",
+     "importo": 25
+    },
+    {
+     "testo": "Fermata in zona diversa",
+     "importo": 40
+    }
+   ],
+   "oraria": [
+    {
+     "testo": "Fino a un'ora, non frazionabile",
+     "prezzo": 155,
+     "extra": 13
+    }
+   ],
+   "notturno": "Servizio notturno dalle 22:00 alle 07:00: maggiorazione del 15%",
+   "note": [
+    "Gruppi trasferiti con più mezzi: la quotazione si calcola ripartendo i passeggeri in parti uguali su ogni motoscafo. I motoscafi impiegati garantiscono a tutti il posto a sedere al coperto in caso di maltempo (freddo, pioggia, vento eccessivo, nebbia).",
+    "Sosta: ogni 5 minuti successivi ai primi 10 di franchigia, EUR 10.",
+    "Nel conteggio dei bagagli sono inclusi anche quelli a mano.",
+    "Servizio notturno: per i servizi svolti o iniziati dalle 22:00 alle 23:59 e dalle 05:01 alle 06:59 sovrapprezzo di EUR 15 per ogni motoscafo; dalle 00:00 alle 05:00 sovrapprezzo di EUR 30 per ogni motoscafo.",
+    "Approdi privati degli hotel (e altri punti di imbarco/sbarco nei canali vicini): Abadessa, Ad Place, Ai Cavalieri, Ai Reali, All'Angelo, Anastasia, Aqua Palace, Ateneo, Becher, Bonvecchiati, Bonvecchiati Palace, Ca'del Campo, Ca'dei Conti, Ca'D'Oro, Canaletto, Cavalletto, Casa Verardo, Colombina (Locanda Remedio), Concordia, Corte Grimani, Centauro, Da Bruno, Diana, Donà Palace, Duodo Palace, Firenze, Gallini, La Fenice, Lisbona, Locanda Orseolo, Kette, Montecarlo, Panada, Ponte dei Sospiri, Ponte Malvasia, Rio Marin, Ruzzini, San Moisè, San Zulian, S.zan Degolà, S.Marina, Saturnia, Scandinavia, Serenissima, Splendid, Una Maison, Violino D'Oro. Per le difficili condizioni di transito si paga una differenza di EUR 40.",
+    "Servizi non contemplati in queste tariffe: da concordare di volta in volta con la Direzione.",
+    "Il tragitto è inteso per la via più breve.",
+    "Passeggeri trasportabili nel periodo invernale: massimo 10 per motoscafo.",
+    "Il transito nei piccoli canali è possibile solo quando le condizioni di marea lo consentono.",
+    "Tasse di imbarco/sbarco non comprese negli approdi che le prevedono: Terminal Crociere (Molo 103) e San Basilio, EUR 6 per motoscafo a toccata.",
+    "Periodi particolari (Biennale, Mostra del Cinema, Redentore, ecc.) o servizi particolari in orario notturno: quotazione da concordare con la Direzione.",
+    "Area San Marco (**): dal Ponte dell'Accademia al Ponte Veneta Marina, incluse le Zitelle e l'isola di San Giorgio Maggiore. Area Rialto: dall'Accademia al Ponte di Rialto (lato Rialto «Cerva»)."
+   ]
+  },
+  "w3": {
+   "nome": "Listino W3",
+   "portata": "Portata massima 9 persone e 10 bagagli",
+   "tratte": [
+    {
+     "n": "1",
+     "da": "P.le Roma, Ferrovia, Rialto o Zattere",
+     "a": "Centro Città",
+     "prezzo": 72,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "2",
+     "da": "Tronchetto o S. Marta",
+     "a": "Centro Città",
+     "prezzo": 88,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "3",
+     "da": "Porto (Terminal 103 o Terminal S. Basilio)",
+     "a": "Centro Città",
+     "prezzo": 94,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "4",
+     "da": "Terminal Fusina",
+     "a": "Centro Città",
+     "prezzo": 190,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "5",
+     "da": "San Marco Area **",
+     "a": "Lido Excelsior/Casino' o s.Nicolò",
+     "prezzo": 87,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "5a",
+     "da": "San Marco Area ** (Giudecca, Hilton incl.)",
+     "a": "Rio Cannaregio, S. Marcuola, Cà d'oro, S. Stae, Rialto Mercato",
+     "prezzo": 87,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "5b",
+     "da": "Lido SME, Exc,San Clemente o Sacca Sessola",
+     "a": "Rio Cannaregio, S. Marcuola, Cà d'oro, S. Stae, Rialto Mercato",
+     "prezzo": 107,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "6",
+     "da": "P.le Roma, Ferrovia, Lido S.M.E. o Tronchetto",
+     "a": "San Clemente o Sacca Sessola",
+     "prezzo": 97,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "7",
+     "da": "San Marco Area **",
+     "a": "Lido S.M.E. San Clemente o Sacca Sessola",
+     "prezzo": 80,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "8",
+     "da": "San Marco Area **",
+     "a": "Alberoni (o Punta Sabbioni)",
+     "prezzo": 180,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "8a",
+     "da": "P.le Roma (o Rialto Area)",
+     "a": "Alberoni (o Punta Sabbioni)",
+     "prezzo": 200,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "9",
+     "da": "San Marco Area ** o Rialto Area o Ple Roma area",
+     "a": "Murano (o Fond.ta Nuove o Misericordia)",
+     "prezzo": 90,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "10",
+     "da": "San Clemente o Lido SME/Exc o Sacca Sessola o Giudecca (Hilton)",
+     "a": "Murano (o Fond.ta Nuove o Misericordia)",
+     "prezzo": 110,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "11",
+     "da": "San Marco Area ** o Rialto Area o Ple Roma area",
+     "a": "Burano, Torcello o S. Giuliano",
+     "prezzo": 190,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "12",
+     "da": "P.le Roma",
+     "a": "Ferrovia",
+     "prezzo": 65,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "13",
+     "da": "Lido Exc,San Clemente o Sacca Sessola",
+     "a": "Burano o Torcello",
+     "prezzo": 200,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "14",
+     "da": "San Marco Area ** o Rialto Area o Ple Roma area o Hilton",
+     "a": "Laguna Palace",
+     "prezzo": 235,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "15",
+     "da": "Aeroporto M. Polo",
+     "a": "Centro Città",
+     "prezzo": 140,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "16",
+     "da": "Aeroporto M. Polo",
+     "a": "Lido S.M.E. o S.Nicolò (S. Servolo)",
+     "prezzo": 145,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "17",
+     "da": "Aeroporto M. Polo",
+     "a": "Hilton",
+     "prezzo": 150,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "18",
+     "da": "Aeroporto M. Polo",
+     "a": "Porto (Terminal 103 o Terminal S. Basilio)",
+     "prezzo": 155,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "19",
+     "da": "Aeroporto M. Polo",
+     "a": "Lido Casino' o Htl Excelsior",
+     "prezzo": 160,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "20",
+     "da": "Aeroporto M. Polo",
+     "a": "San Clemente, JW Marriott",
+     "prezzo": 160,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "21",
+     "da": "Aeroporto M. Polo",
+     "a": "Torcello o Burano",
+     "prezzo": 215,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "22",
+     "da": "Torcello o Burano",
+     "a": "Aeroporto M. Polo",
+     "prezzo": 235,
+     "pax": 13,
+     "bag": 5
+    }
+   ],
+   "supplementi": [
+    {
+     "testo": "Prolungamento delle tratte 1, 2, 3 o 4 da Hotel Danieli (no Stazio Taxi) a Ponte Veneta Marina (incluso Hotel Cipriani), o viceversa",
+     "importo": 15
+    },
+    {
+     "testo": "Prolungamento delle tratte 1, 2, 3 o 4 da Giardini a Lido S. M. Elisabetta (incluso S. Servolo), o viceversa",
+     "importo": 25
+    },
+    {
+     "testo": "Prolungamento delle tratte 1, 2, 3 o 4 fino a Lido Excelsior, San Nicolò, Arsenale (Darsena Grande o Tese), Certosa, San Pietro di Castello o San Lazzaro (Armeni)",
+     "importo": 30
+    },
+    {
+     "testo": "Deviazione delle tratte 1, 2, 5, 9, 14 o 15 via Canal Grande (dalle 15:00, o dalle 12:00 se con inizio o fine presso un terminal)",
+     "importo": 55
+    },
+    {
+     "testo": "Deviazione via Canal Grande per le altre tratte",
+     "importo": "da concordare"
+    },
+    {
+     "testo": "Deviazione per causa di forza maggiore (alta/bassa marea o provvedimenti amministrativi)",
+     "importo": 10
+    },
+    {
+     "testo": "Fermata nella stessa zona",
+     "importo": 25
+    },
+    {
+     "testo": "Fermata in zona diversa",
+     "importo": 40
+    }
+   ],
+   "oraria": [
+    {
+     "testo": "Fino a un'ora, non frazionabile (no servizio shuttle), inizio e termine in centro città, max 10 persone",
+     "prezzo": 150,
+     "extra": 13
+    }
+   ],
+   "notturno": "Servizio notturno dalle 22:00 alle 07:00: maggiorazione del 15%",
+   "note": [
+    "Gruppi trasferiti con più mezzi: la quotazione si calcola ripartendo i passeggeri in parti uguali su ogni motoscafo. I motoscafi impiegati garantiscono a tutti il posto a sedere al coperto in caso di maltempo (freddo, pioggia, vento eccessivo, nebbia).",
+    "Sosta: ogni 5 minuti successivi ai primi 10 di franchigia, EUR 10.",
+    "Nel conteggio dei bagagli sono inclusi anche quelli a mano.",
+    "Servizio notturno: per i servizi svolti o iniziati dalle 22:00 alle 23:59 e dalle 05:01 alle 06:59 sovrapprezzo di EUR 15 per ogni motoscafo; dalle 00:00 alle 05:00 sovrapprezzo di EUR 30 per ogni motoscafo.",
+    "Approdi privati degli hotel (e altri punti di imbarco/sbarco nei canali vicini): Abadessa, Ad Place, Ai Cavalieri, Ai Reali, All'Angelo, Anastasia, Aqua Palace, Ateneo, Becher, Bonvecchiati, Bonvecchiati Palace, Ca'del Campo, Ca'dei Conti, Ca'D'Oro, Canaletto, Cavalletto, Casa Verardo, Colombina (Locanda Remedio), Concordia, Corte Grimani, Centauro, Da Bruno, Diana, Donà Palace, Duodo Palace, Firenze, Gallini, La Fenice, Lisbona, Locanda Orseolo, Kette, Montecarlo, Panada, Ponte dei Sospiri, Ponte Malvasia, Ruzzini, San Moisè, San Zulian, S.Marina, Saturnia, Scandinavia, Serenissima, Splendid, Una, Violino D'Oro. Per le difficili condizioni di transito si paga una differenza di EUR 40.",
+    "Servizi non contemplati in queste tariffe: da concordare di volta in volta con la Direzione.",
+    "Il tragitto è inteso per la via più breve.",
+    "Il transito nei piccoli canali è possibile solo quando le condizioni di marea lo consentono.",
+    "Periodi particolari (Biennale, Mostra del Cinema, Redentore, ecc.) o servizi particolari in orario notturno: quotazione da concordare con la Direzione.",
+    "Area San Marco (**): dal Ponte dell'Accademia al Ponte Veneta Marina, incluse le Zitelle e l'isola di San Giorgio Maggiore. Area Rialto: dall'Accademia al Ponte di Rialto (lato Rialto «Cerva»)."
+   ]
+  },
+  "clementson": {
+   "nome": "Listino Clementson T.O.",
+   "portata": "Portata massima 9 persone e 10 bagagli",
+   "tratte": [
+    {
+     "n": "1",
+     "da": "P.le Roma, Ferrovia, Rialto o Zattere",
+     "a": "Centro Città",
+     "prezzo": 70,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "2",
+     "da": "Tronchetto o S. Marta",
+     "a": "Centro Città",
+     "prezzo": 86,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "3",
+     "da": "Porto (Terminal 103)",
+     "a": "Centro Città",
+     "prezzo": 92,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "3a",
+     "da": "San Basilio",
+     "a": "Hilton",
+     "prezzo": 76,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "3b",
+     "da": "San Basilio",
+     "a": "Centro Città (Aree: S. Marco, Rialto o Ple Roma)",
+     "prezzo": 82,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "3c",
+     "da": "San Basilio",
+     "a": "San Clemente o Sacca Sessola",
+     "prezzo": 100,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "4",
+     "da": "Centro Città",
+     "a": "Terminal Fusina (no viceversa)",
+     "prezzo": 190,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "5",
+     "da": "San Marco Area **",
+     "a": "Lido Excelsior/Casino' o s.Nicolò",
+     "prezzo": 85,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "5a",
+     "da": "San Marco Area ** (Giudecca, Hilton incl.)",
+     "a": "Rio Cannaregio, S. Marcuola, Cà d'oro, S. Stae, Rialto Mercato",
+     "prezzo": 85,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "5b",
+     "da": "Lido SME, Exc,San Clemente o Sacca Sessola",
+     "a": "Rio Cannaregio, S. Marcuola, Cà d'oro, S. Stae, Rialto Mercato",
+     "prezzo": 105,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "6",
+     "da": "P.le Roma, Ferrovia, Lido S.M.E. o Tronchetto",
+     "a": "San Clemente o Sacca Sessola",
+     "prezzo": 93,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "7",
+     "da": "San Marco Area **",
+     "a": "Lido S.M.E. San Clemente o Sacca Sessola",
+     "prezzo": 77,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "8",
+     "da": "San Marco Area **",
+     "a": "Alberoni (o Punta Sabbioni)",
+     "prezzo": 180,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "8a",
+     "da": "P.le Roma (o Rialto Area)",
+     "a": "Alberoni (o Punta Sabbioni)",
+     "prezzo": 200,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "9",
+     "da": "San Marco Area ** o Rialto Area o Ple Roma area",
+     "a": "Murano (o Fond.ta Nuove o Misericordia)",
+     "prezzo": 88,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "10",
+     "da": "San Clemente o Lido SME/Exc o Sacca Sessola o Giudecca (Hilton)",
+     "a": "Murano (o Fond.ta Nuove o Misericordia)",
+     "prezzo": 108,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "11",
+     "da": "San Marco Area ** o Rialto Area o Ple Roma area",
+     "a": "Burano, Torcello o S. Giuliano",
+     "prezzo": 180,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "12",
+     "da": "P.le Roma",
+     "a": "Ferrovia",
+     "prezzo": 65,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "13",
+     "da": "Lido Exc,San Clemente o Sacca Sessola",
+     "a": "Burano o Torcello",
+     "prezzo": 200,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "14",
+     "da": "San Marco Area ** o Rialto Area o Ple Roma area o Hilton",
+     "a": "Laguna Palace",
+     "prezzo": 230,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "15",
+     "da": "Aeroporto M. Polo",
+     "a": "Centro Città",
+     "prezzo": 140,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "16",
+     "da": "Aeroporto M. Polo",
+     "a": "Lido S.M.E. o S.Nicolò (S. Servolo)",
+     "prezzo": 140,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "17",
+     "da": "Aeroporto M. Polo",
+     "a": "Hilton (o H. Cipriani o Isola Giudecca)",
+     "prezzo": 150,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "18",
+     "da": "Aeroporto M. Polo",
+     "a": "Porto (Terminal 103 o Terminal S. Basilio)",
+     "prezzo": 155,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "19",
+     "da": "Aeroporto M. Polo",
+     "a": "Lido Casino' o Htl Excelsior",
+     "prezzo": 155,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "20",
+     "da": "Aeroporto M. Polo",
+     "a": "San Clemente, JW Marriott",
+     "prezzo": 155,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "21",
+     "da": "Aeroporto M. Polo",
+     "a": "Torcello o Burano",
+     "prezzo": 215,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "22",
+     "da": "Torcello o Burano",
+     "a": "Aeroporto M. Polo",
+     "prezzo": 235,
+     "pax": 13,
+     "bag": 5
+    }
+   ],
+   "supplementi": [
+    {
+     "testo": "Prolungamento delle tratte 1, 2, 3 o 4 da Hotel Danieli (no Stazio Taxi) a Ponte Veneta Marina (incluso Hotel Cipriani), o viceversa",
+     "importo": 15
+    },
+    {
+     "testo": "Prolungamento delle tratte 1, 2, 3 o 4 da Giardini a Lido S. M. Elisabetta (incluso S. Servolo), o viceversa",
+     "importo": 25
+    },
+    {
+     "testo": "Prolungamento delle tratte 1, 2, 3 o 4 fino a Lido Excelsior, San Nicolò, Arsenale (Darsena Grande o Tese), Certosa, San Pietro di Castello o San Lazzaro (Armeni)",
+     "importo": 30
+    },
+    {
+     "testo": "Deviazione delle tratte 1, 2, 5, 9, 14 o 15 via Canal Grande (dalle 15:00, o dalle 12:00 se con inizio o fine presso un terminal)",
+     "importo": 55
+    },
+    {
+     "testo": "Deviazione via Canal Grande per le altre tratte",
+     "importo": "da concordare"
+    },
+    {
+     "testo": "Deviazione per causa di forza maggiore (alta/bassa marea o provvedimenti amministrativi)",
+     "importo": 10
+    },
+    {
+     "testo": "Fermata nella stessa zona",
+     "importo": 25
+    },
+    {
+     "testo": "Fermata in zona diversa",
+     "importo": 40
+    }
+   ],
+   "oraria": [
+    {
+     "testo": "Fino a un'ora, non frazionabile (no servizio shuttle), inizio e termine in centro città, max 9 persone",
+     "prezzo": 150,
+     "extra": 13
+    },
+    {
+     "testo": "Dal Centro Storico alle isole (fino a 4 ore), tariffa non frazionabile",
+     "prezzo": 560,
+     "extra": 50
+    }
+   ],
+   "notturno": "Servizio notturno dalle 22:00 alle 07:00: maggiorazione del 15%",
+   "note": [
+    "Gruppi trasferiti con più mezzi: la quotazione si calcola ripartendo i passeggeri in parti uguali su ogni motoscafo. I motoscafi impiegati garantiscono a tutti il posto a sedere al coperto in caso di maltempo (freddo, pioggia, vento eccessivo, nebbia).",
+    "Sosta: ogni 5 minuti successivi ai primi 9 di franchigia, EUR 9.",
+    "Nel conteggio dei bagagli sono inclusi anche quelli a mano.",
+    "Servizio notturno: per i servizi svolti o iniziati dalle 22:00 alle 23:59 e dalle 05:01 alle 06:59 sovrapprezzo di EUR 15 per ogni motoscafo; dalle 00:00 alle 05:00 sovrapprezzo di EUR 30 per ogni motoscafo.",
+    "Approdi privati degli hotel (e altri punti di imbarco/sbarco nei canali vicini): Abadessa, Ad Place, Ai Cavalieri, Ai Reali, All'Angelo, Anastasia, Aqua Palace, Ateneo, Becher, Bonvecchiati, Bonvecchiati Palace, Ca'del Campo, Ca'dei Conti, Ca'D'Oro, Canaletto, Cavalletto, Casa Verardo, Colombina (Locanda Remedio), Concordia, Corte Grimani, Centauro, Da Bruno, Diana, Donà Palace, Duodo Palace, Firenze, Gallini, La Fenice, Lisbona, Locanda Orseolo, Kette, Montecarlo, Panada, Ponte dei Sospiri, Ponte Malvasia, Ruzzini, San Moisè, San Zulian, S.Marina, Saturnia, Scandinavia, Serenissima, Splendid, Una, Violino D'Oro. Per le difficili condizioni di transito si paga una differenza di EUR 40 per ogni motoscafo (EUR 25 solo per crocieristi e famiglie A&K).",
+    "Servizi non contemplati in queste tariffe: da concordare di volta in volta con la Direzione.",
+    "Il tragitto è inteso per la via più breve.",
+    "Il transito nei piccoli canali è possibile solo quando le condizioni di marea lo consentono.",
+    "Periodi particolari (Biennale, Mostra del Cinema, Redentore, ecc.) o servizi particolari in orario notturno: quotazione da concordare con la Direzione.",
+    "Area San Marco (**): dal Ponte dell'Accademia al Ponte Veneta Marina, incluse le Zitelle e l'isola di San Giorgio Maggiore. Area Rialto: dall'Accademia al Ponte di Rialto."
+   ]
+  },
+  "bassani": {
+   "nome": "Listino Bassani",
+   "portata": "Portata massima 10 persone e 10 bagagli",
+   "tratte": [
+    {
+     "n": "1",
+     "da": "Piazzale Roma, S. Basilio, Ferrovia, Rialto, Accademia, Zattere",
+     "a": "Centro Città (incluso prolung. fino H. Metropole)",
+     "prezzo": 72,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "2",
+     "da": "Piazzale Roma, S. Basilio, Ferrovia, Rialto, Accademia, Zattere",
+     "a": "Centro Città (Cornoldi - Ca' Di Dio - 7 Martiri)",
+     "prezzo": 87,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "3",
+     "da": "Piazzale Roma, S. Basilio, Ferrovia, Rialto, Accademia, Zattere",
+     "a": "Lido SME o S.Servolo o Lido Excelsior o S.Nicolò, Arsenale o Certosa o S.Pietro di Castello o San Lazzaro Armeni",
+     "prezzo": 102,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "4",
+     "da": "Piazzale Roma, S. Basilio, Ferrovia, Rialto, Accademia, Zattere",
+     "a": "Murano",
+     "prezzo": 97,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "5",
+     "da": "Piazzale Roma, S. Basilio, Ferrovia, Rialto, Accademia, Zattere",
+     "a": "San Clemente o Sacca Sessola",
+     "prezzo": 97,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "6",
+     "da": "Piazzale Roma",
+     "a": "Ferrovia",
+     "prezzo": 65,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "7",
+     "da": "Tronchetto",
+     "a": "Centro Città (incluso prolung. fino H. Metropole)",
+     "prezzo": 88,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "8",
+     "da": "Tronchetto",
+     "a": "Centro Città (Cornoldi - Ca' Di Dio - 7 Martiri)",
+     "prezzo": 103,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "9",
+     "da": "Tronchetto",
+     "a": "Lido SME o S.Servolo o Lido Excelsior o S.Nicolò, Arsenale o Certosa o S.Pietro di Castello o San Lazzaro Armeni",
+     "prezzo": 118,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "10",
+     "da": "Tronchetto",
+     "a": "Murano",
+     "prezzo": 113,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "11",
+     "da": "Tronchetto",
+     "a": "San Clemente o Sacca Sessola",
+     "prezzo": 113,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "12",
+     "da": "Marittima",
+     "a": "Centro Città (incluso prolung. fino H. Metropole)",
+     "prezzo": 94,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "13",
+     "da": "Marittima",
+     "a": "Centro Città (Cornoldi - Ca' Di Dio - 7 Martiri)",
+     "prezzo": 109,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "14",
+     "da": "Marittima",
+     "a": "Lido SME o S.Servolo o Lido Excelsior o S.Nicolò, Arsenale o Certosa o S.Pietro di Castello o San Lazzaro Armeni",
+     "prezzo": 124,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "15",
+     "da": "Marittima",
+     "a": "Murano",
+     "prezzo": 119,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "16",
+     "da": "Marittima",
+     "a": "San Clemente o Sacca Sessola",
+     "prezzo": 119,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "17",
+     "da": "Fusina Porto",
+     "a": "Centro Città (incluso prolung. fino H. Metropole)",
+     "prezzo": 190,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "18",
+     "da": "Fusina Porto",
+     "a": "Centro Città (Cornoldi - Ca' Di Dio - 7 Martiri)",
+     "prezzo": 205,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "19",
+     "da": "Fusina Porto",
+     "a": "Lido Excelsior o S.Nicolò, Arsenale o Certosa o S.Pietro di Castello o San Lazzaro Armeni",
+     "prezzo": 220,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "20",
+     "da": "Aeroporto M. Polo",
+     "a": "Centro Città (San Marco o Ferrovia o Piazzale Roma o Rialto)",
+     "prezzo": 145,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "21",
+     "da": "Aeroporto M. Polo",
+     "a": "Hilton o San Basilio",
+     "prezzo": 155,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "22",
+     "da": "Aeroporto M. Polo",
+     "a": "Lido SME o San Nicolò o San Servolo",
+     "prezzo": 150,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "23",
+     "da": "Aeroporto M. Polo",
+     "a": "Lido Excelsior o Palazzo del Cinema",
+     "prezzo": 165,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "24",
+     "da": "Aeroporto M. Polo",
+     "a": "San Clemente o Sacca Sessola",
+     "prezzo": 165,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "25",
+     "da": "Aeroporto M. Polo",
+     "a": "Burano o Torcello",
+     "prezzo": 215,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "26",
+     "da": "Burano o Torcello",
+     "a": "Aeroporto M. Polo",
+     "prezzo": 215,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "27",
+     "da": "Centro Città (San Marco)",
+     "a": "Lido Excelsior o Palazzo del Cinema o San Nicolò",
+     "prezzo": 92,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "28",
+     "da": "Centro Città (San Marco)",
+     "a": "Lido SME o San Clemente o Sacca Sessola",
+     "prezzo": 78,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "28a",
+     "da": "Centro Città (San Marco)",
+     "a": "Cannaregio escl. area dalla FS-S. Lucia fino H. Principe (incl. lato Canal Grande tra San Stae e Erbaria)",
+     "prezzo": 87,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "29",
+     "da": "Centro Città (Rialto o San Marco)",
+     "a": "Piazzale Roma o S. Basilio o Ferrovia o Rialto o Accademia o Zattere o Giudecca",
+     "prezzo": 72,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "30",
+     "da": "Centro Città (Rialto o San Marco)",
+     "a": "Murano o Fondamenta Nove o Misericordia",
+     "prezzo": 97,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "31",
+     "da": "Lido Excelsior o San Clemente o Sacca Sessola",
+     "a": "Murano o Fondamenta Nove o Misericordia",
+     "prezzo": 115,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "32",
+     "da": "San Marco o Rialto o Accademia o Piazzale Roma",
+     "a": "Burano o Torcello",
+     "prezzo": 190,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "33",
+     "da": "Lido Excelsior o San Clemente o Sacca Sessola",
+     "a": "Burano o Torcello",
+     "prezzo": 200,
+     "pax": 9,
+     "bag": 5
+    }
+   ],
+   "supplementi": [
+    {
+     "testo": "Deviazione via Canal Grande",
+     "importo": 55
+    },
+    {
+     "testo": "Fermata nella stessa zona",
+     "importo": 25
+    },
+    {
+     "testo": "Fermata in zona diversa",
+     "importo": 40
+    }
+   ],
+   "oraria": [
+    {
+     "testo": "Fino a un'ora, non frazionabile",
+     "prezzo": 155,
+     "extra": 13
+    }
+   ],
+   "notturno": "Servizio notturno dalle 22:00 alle 07:00: maggiorazione del 15%",
+   "note": [
+    "Gruppi trasferiti con più mezzi: la quotazione si calcola ripartendo i passeggeri in parti uguali su ogni motoscafo. I motoscafi impiegati garantiscono a tutti il posto a sedere al coperto in caso di maltempo (freddo, pioggia, vento eccessivo, nebbia).",
+    "Sosta: ogni 5 minuti successivi ai primi 10 di franchigia, EUR 10.",
+    "Nel conteggio dei bagagli sono inclusi anche quelli a mano.",
+    "Servizio notturno: per i servizi svolti o iniziati dalle 22:00 alle 23:59 e dalle 05:01 alle 06:59 sovrapprezzo di EUR 15 per ogni motoscafo; dalle 00:00 alle 05:00 sovrapprezzo di EUR 30 per ogni motoscafo.",
+    "Approdi privati degli hotel (e altri punti di imbarco/sbarco nei canali vicini): Abadessa, Ad Place, Ai Cavalieri, Ai Reali, All'Angelo, Anastasia, Aqua Palace, Ateneo, Becher, Bonvecchiati, Bonvecchiati Palace, Ca'del Campo, Ca'dei Conti, Ca'D'Oro, Canaletto, Cavalletto, Casa Verardo, Colombina (Locanda Remedio), Concordia, Corte Grimani, Centauro, Da Bruno, Diana, Donà Palace, Duodo Palace, Firenze, Gallini, La Fenice, Lisbona, Locanda Orseolo, Kette, Montecarlo, Panada, Ponte dei Sospiri, Ponte Malvasia, Ruzzini, San Moisè, San Zulian, S.Marina, Saturnia, Scandinavia, Serenissima, Splendid, Una, Violino D'Oro. Per le difficili condizioni di transito si paga una differenza di EUR 40.",
+    "Servizi non contemplati in queste tariffe: da concordare di volta in volta con la Direzione.",
+    "Il tragitto è inteso per la via più breve.",
+    "Passeggeri trasportabili nel periodo invernale: massimo 10 per motoscafo.",
+    "Il transito nei piccoli canali è possibile solo quando le condizioni di marea lo consentono.",
+    "Tasse di imbarco/sbarco non comprese negli approdi che le prevedono: Terminal Crociere (Molo 103) e San Basilio, EUR 6 per motoscafo a toccata.",
+    "Periodi particolari (Biennale, Mostra del Cinema, Redentore, ecc.) o servizi particolari in orario notturno: quotazione da concordare con la Direzione."
+   ]
+  },
+  "kompas": {
+   "nome": "Listino Kompas",
+   "portata": "In città: max 12 persone senza bagaglio o 10 con bagaglio. Fuori città: max 10 persone con bagaglio",
+   "tratte": [
+    {
+     "n": "1",
+     "da": "P.le Roma, Ferrovia, Lido S.M.E. o San Basilio",
+     "a": "Centro Città",
+     "prezzo": 70,
+     "pax": 7,
+     "bag": 5
+    },
+    {
+     "n": "2",
+     "da": "Tronchetto",
+     "a": "Centro Città",
+     "prezzo": 80,
+     "pax": 7,
+     "bag": 5
+    },
+    {
+     "n": "2a",
+     "da": "Porto di Venezia (Molo 130 - Tassa G.A.T. incl.)",
+     "a": "Centro Città",
+     "prezzo": 85,
+     "pax": 7,
+     "bag": 5
+    },
+    {
+     "n": "2b",
+     "da": "Porto di Venezia (Fusina)",
+     "a": "Centro Città",
+     "prezzo": 200,
+     "pax": 10,
+     "bag": 5
+    },
+    {
+     "n": "3",
+     "da": "Centro Città",
+     "a": "Lido Excelsior/Casino' o s.Nicolò",
+     "prezzo": 85,
+     "pax": 7,
+     "bag": 5
+    },
+    {
+     "n": "4",
+     "da": "P.le Roma, Ferrovia, Lido S.M.E. o Tronchetto",
+     "a": "San Clemente o Sacca Sessola",
+     "prezzo": 85,
+     "pax": 7,
+     "bag": 5
+    },
+    {
+     "n": "5",
+     "da": "Centro Città",
+     "a": "San Clemente o Sacca Sessola",
+     "prezzo": 75,
+     "pax": 7,
+     "bag": 5
+    },
+    {
+     "n": "6",
+     "da": "Centro Città",
+     "a": "Alberoni",
+     "prezzo": 130,
+     "pax": 10,
+     "bag": 5
+    },
+    {
+     "n": "7",
+     "da": "P.le Roma, Tronchetto o Molo 103",
+     "a": "Alberoni",
+     "prezzo": 150,
+     "pax": 10,
+     "bag": 5
+    },
+    {
+     "n": "8",
+     "da": "Centro Città o P.le Roma",
+     "a": "Murano",
+     "prezzo": 75,
+     "pax": 7,
+     "bag": 5
+    },
+    {
+     "n": "9",
+     "da": "San Clemente o Sacca Sessola",
+     "a": "Murano",
+     "prezzo": 90,
+     "pax": 7,
+     "bag": 5
+    },
+    {
+     "n": "10",
+     "da": "Centro Città o P.le Roma",
+     "a": "Burano o Torcello /S. GIULIANO",
+     "prezzo": 155,
+     "pax": 10,
+     "bag": 5
+    },
+    {
+     "n": "11",
+     "da": "P.le Roma",
+     "a": "Ferrovia",
+     "prezzo": 58,
+     "pax": 5,
+     "bag": 5
+    },
+    {
+     "n": "12",
+     "da": "Lido Exc,San Clemente o Sacca Sessola",
+     "a": "Burano o Torcello",
+     "prezzo": 165,
+     "pax": 10,
+     "bag": null
+    },
+    {
+     "n": "13",
+     "da": "Aeroporto M. Polo",
+     "a": "Centro Città",
+     "prezzo": 128,
+     "pax": 10,
+     "bag": 5
+    },
+    {
+     "n": "14",
+     "da": "Aeroporto M. Polo",
+     "a": "Murano",
+     "prezzo": 112,
+     "pax": 10,
+     "bag": 5
+    },
+    {
+     "n": "15",
+     "da": "Aeroporto M. Polo",
+     "a": "Lido S.M.E. o S.Nicolò (SAN SERVOLO)",
+     "prezzo": 128,
+     "pax": 10,
+     "bag": 5
+    },
+    {
+     "n": "16",
+     "da": "Aeroporto M. Polo",
+     "a": "Isola Giudecca (Hotel Hilton) o Isola Certosa",
+     "prezzo": 136,
+     "pax": 10,
+     "bag": 5
+    },
+    {
+     "n": "17",
+     "da": "Aeroporto M. Polo",
+     "a": "Lido (Htl. Excelsior, Casino')",
+     "prezzo": 140,
+     "pax": 10,
+     "bag": 5
+    },
+    {
+     "n": "18",
+     "da": "Aeroporto M. Polo",
+     "a": "San Clemente",
+     "prezzo": 140,
+     "pax": 10,
+     "bag": 5
+    },
+    {
+     "n": "19",
+     "da": "Aeroporto M. Polo",
+     "a": "Sacca Sessola",
+     "prezzo": 140,
+     "pax": 10,
+     "bag": 5
+    },
+    {
+     "n": "20",
+     "da": "Aeroporto M. Polo",
+     "a": "Porto di Venezia (Tassa G.A.T. incl.)",
+     "prezzo": 146,
+     "pax": 10,
+     "bag": 5
+    },
+    {
+     "n": "21",
+     "da": "Aeroporto M. Polo",
+     "a": "Alberoni",
+     "prezzo": 230,
+     "pax": 10,
+     "bag": 5
+    },
+    {
+     "n": "22",
+     "da": "Aeroporto M. Polo",
+     "a": "Torcello o Burano",
+     "prezzo": 175,
+     "pax": 10,
+     "bag": 5
+    }
+   ],
+   "supplementi": [
+    {
+     "testo": "Prolungamento delle tratte 1 o 2 fino a Hotel Gabrielli o Riva 7 Martiri",
+     "importo": 7
+    },
+    {
+     "testo": "Prolungamento delle tratte 1 o 2 fino a Lido S.M.E.",
+     "importo": 15
+    },
+    {
+     "testo": "Prolungamento delle tratte 1 o 2 fino a Lido Htl. Excelsior o San Nicolò",
+     "importo": 21
+    },
+    {
+     "testo": "Prolungamento della tratta 14 fino a San Marco Area",
+     "importo": 25
+    },
+    {
+     "testo": "Deviazione delle tratte 13, 14, 15, 16, 17, 18, 19 o 20 via Canal Grande",
+     "importo": 50
+    },
+    {
+     "testo": "Deviazione della tratta 21 via Canal Grande",
+     "importo": 90
+    },
+    {
+     "testo": "Deviazione via Canal Grande per le altre tratte",
+     "importo": 50
+    },
+    {
+     "testo": "Deviazione per causa di forza maggiore (alta/bassa marea o provvedimenti amministrativi)",
+     "importo": 9
+    },
+    {
+     "testo": "Fermata nella stessa zona",
+     "importo": 20
+    },
+    {
+     "testo": "Fermata in zona diversa",
+     "importo": 35
+    }
+   ],
+   "oraria": [
+    {
+     "testo": "Fino a un'ora, non frazionabile",
+     "prezzo": 150,
+     "extra": 10
+    }
+   ],
+   "notturno": "Servizio notturno dalle 22:00 alle 07:00: maggiorazione del 10%",
+   "note": [
+    "Gruppi trasferiti con più mezzi: la quotazione si calcola ripartendo i passeggeri in parti uguali su ogni motoscafo. I motoscafi impiegati garantiscono a tutti il posto a sedere al coperto in caso di maltempo (freddo, pioggia, vento eccessivo, nebbia).",
+    "Sosta: ogni 5 minuti successivi ai primi 15 di franchigia, EUR 10.",
+    "Ogni bagaglio oltre a quelli compresi in tariffa: EUR 5.",
+    "Servizio notturno: per i servizi iniziati tra le 22:00 e le 07:00 sovrapprezzo di EUR 20 per ogni motoscafo.",
+    "Approdi privati degli hotel (e altri punti di imbarco/sbarco nei canali vicini): Abadessa, Ad Place, Ai Reali, All'Angelo, Anastasia, Aqua Palace, Ateneo, Becher, Bonvecchiati, Bonvecchiati Palace, Ca' del Campo, Ca' dei Conti, Ca' D'Oro, Canaletto, Cavalletto, Casa Verardo, Colombina (Locanda Remedio), Concordia, Corte Grimani, Centauro, Da Bruno, Diana, Donà Palace, Duodo Palace, Firenze, Gallini, La Fenice, Lisbona, Locanda Orseolo, Kette, Montecarlo, Panada, Ponte dei Sospiri, Ponte Malvasia, Ruzzini, San Moisè, San Zulian, S.Marina, Saturnia, Scandinavia, Serenissima, Splendid, Una, Violino D'Oro. Per le difficili condizioni di transito si paga una differenza di EUR 15 per ogni motoscafo (EUR 25 in caso di incasso diretto a fine corsa).",
+    "Servizi non contemplati in queste tariffe: da concordare di volta in volta con la Direzione.",
+    "Il tragitto è inteso per la via più breve.",
+    "Tasse di imbarco/sbarco non comprese negli approdi che le prevedono: Porto di Venezia e Cornoldi (EUR 6 per motoscafo a toccata); Punta Sabbioni (EUR 40 per motoscafo a toccata).",
+    "Passeggeri trasportabili nel periodo invernale: massimo 10 per motoscafo.",
+    "Il transito nei piccoli canali è possibile solo quando le condizioni di marea lo consentono.",
+    "Servizi con numeri elevati di mezzi o in orari notturni: quotazione da concordare di volta in volta con la Direzione."
+   ]
+  },
+  "your_italy": {
+   "nome": "Tariffe concordate Your Italy",
+   "portata": "Solo le tratte elencate: tariffe concordate con il Direttivo",
+   "tratte": [
+    {
+     "n": "1",
+     "da": "P.le Roma, Ferrovia, Rialto o Zattere",
+     "a": "Centro Città",
+     "prezzo": 70,
+     "listino": 72,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "2",
+     "da": "Tronchetto o Santa Marta",
+     "a": "Centro Città",
+     "prezzo": 86,
+     "listino": 88,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "3",
+     "da": "Porto (Terminal 103 o Terminal San Basilio)",
+     "a": "Centro Città",
+     "prezzo": 92,
+     "listino": 94,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "6",
+     "da": "Piazzale Roma, Ferrovia S.Lucia, Lido S.M.Elisabetta o Tronchetto",
+     "a": "San Clemente o Sacca Sessola",
+     "prezzo": 94,
+     "listino": 97,
+     "pax": 9,
+     "bag": 5
+    },
+    {
+     "n": "15",
+     "da": "Aeroporto M. Polo",
+     "a": "Centro Città",
+     "prezzo": 140,
+     "listino": 145,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "17",
+     "da": "Aeroporto M. Polo",
+     "a": "Hilton",
+     "prezzo": 150,
+     "listino": 155,
+     "pax": 13,
+     "bag": 5
+    },
+    {
+     "n": "20",
+     "da": "Aeroporto M. Polo",
+     "a": "San Clemente o Sacca Sessola (J W Marriott)",
+     "prezzo": 160,
+     "listino": 165,
+     "pax": 13,
+     "bag": 5
+    }
+   ],
+   "supplementi": [],
+   "oraria": [
+    {
+     "testo": "Fino a un'ora, non frazionabile",
+     "prezzo": 150,
+     "extra": null,
+     "listino": 155
+    }
+   ],
+   "notturno": "",
+   "note": [
+    "Tariffe concordate con il Direttivo, comunicate a Target Motivation il 11/12/2025. Fra parentesi, il prezzo del listino standard.",
+    "Approdi privati degli hotel con accesso difficile: differenza di EUR 40 per ogni motoscafo (confermato 40, non 20).",
+    "Per le altre tratte, i supplementi e le condizioni la comunicazione non dice nulla: chiedere conferma alla Direzione."
+   ]
+  }
+ },
+ "agenzie": [
+  {
+   "nome": "AMS SERVIZI TURISTICI",
+   "listino": "standard",
+   "valido_dal": "01/04/2026",
+   "valido_al": "31/03/2027",
+   "data_documento": "23/10/2025"
+  },
+  {
+   "nome": "BASSANI",
+   "listino": "bassani",
+   "valido_dal": "01/04/2026",
+   "valido_al": "31/03/2027",
+   "data_documento": "",
+   "avviso": "Il PDF porta la dicitura «aggiunta tratta 21 luglio 2026»: nel documento sono evidenziate le tratte 17-19 e 31-33."
+  },
+  {
+   "nome": "CLEMENTSON T.O.",
+   "listino": "clementson",
+   "valido_dal": "01/04/2026",
+   "valido_al": "31/03/2027",
+   "data_documento": ""
+  },
+  {
+   "nome": "DESTINATION VENICE",
+   "listino": "standard",
+   "valido_dal": "01/04/2026",
+   "valido_al": "31/03/2027",
+   "data_documento": "10/11/2025"
+  },
+  {
+   "nome": "I.D.I. TRAVEL",
+   "listino": "standard",
+   "valido_dal": "01/04/2026",
+   "valido_al": "31/03/2027",
+   "data_documento": "06/11/2025"
+  },
+  {
+   "nome": "IC BELLAGIO",
+   "listino": "standard",
+   "valido_dal": "01/04/2026",
+   "valido_al": "31/03/2027",
+   "data_documento": "24/10/2025"
+  },
+  {
+   "nome": "IMAGO ARTIS",
+   "listino": "standard",
+   "valido_dal": "01/04/2026",
+   "valido_al": "31/03/2027",
+   "data_documento": "28/10/2025"
+  },
+  {
+   "nome": "ITALIAN ESCAPADES",
+   "listino": "italian_escapades",
+   "valido_dal": "01/04/2026",
+   "valido_al": "31/03/2027",
+   "data_documento": "13/11/2025"
+  },
+  {
+   "nome": "KOMPAS",
+   "listino": "kompas",
+   "valido_dal": "01/04/2026",
+   "valido_al": "31/03/2027",
+   "data_documento": ""
+  },
+  {
+   "nome": "TARGET MOTIVATION",
+   "listino": "standard",
+   "valido_dal": "01/05/2026",
+   "valido_al": "31/03/2027",
+   "data_documento": "10/11/2025",
+   "maggiorazione": 5,
+   "avviso": "Tariffe delle tratte 1-22 maggiorate del 5% (rincaro carburante), valide dal 01/05/2026."
+  },
+  {
+   "nome": "TARGET TRAVEL",
+   "listino": "standard",
+   "valido_dal": "01/04/2026",
+   "valido_al": "31/03/2027",
+   "data_documento": "06/11/2025"
+  },
+  {
+   "nome": "W3",
+   "listino": "w3",
+   "valido_dal": "01/04/2026",
+   "valido_al": "31/03/2027",
+   "data_documento": "11/11/2025"
+  },
+  {
+   "nome": "YOUR ITALY",
+   "listino": "your_italy",
+   "valido_dal": "01/04/2026",
+   "valido_al": "31/03/2027",
+   "data_documento": "11/12/2025",
+   "avviso": "Cliente di Target Motivation: valgono solo le tratte elencate, con le tariffe concordate."
+  }
+ ]
+}

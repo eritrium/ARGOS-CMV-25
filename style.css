@@ -110,13 +110,13 @@ header small { display: block; margin-top: 5px; font-size: .8rem; font-weight: 7
 .data-title { text-align: left; font-family: var(--f); font-size: 1.35rem; margin-bottom: 8px; font-weight: 800; color: var(--txt); }
 
 /* ---------- campi ---------- */
-select, input[type="date"], input#filtroMotoscafo, input#filtroHotel {
+select, input[type="date"], input#filtroMotoscafo, input#filtroHotel, input#filtroAgenzia, input#filtroTratta {
     width: 100%; padding: 14px 16px; margin-bottom: 10px; font-size: 1.05rem;
     border-radius: 10px; border: 2px solid var(--line); background: var(--card2); color: var(--txt); color-scheme: dark;
 }
 .chiaro select, .chiaro input[type="date"], .chiaro input[type="text"] { color-scheme: light; background: #fff; }
 input::placeholder { color: var(--mut); }
-input#filtroMotoscafo:focus, input#filtroHotel:focus { border-color: var(--sez); outline: none; }
+input#filtroMotoscafo:focus, input#filtroHotel:focus, input#filtroAgenzia:focus, input#filtroTratta:focus { border-color: var(--sez); outline: none; }
 #motoscafo, #hotelSelect { display: none; }
 .voce { margin-bottom: 12px; }
 .mic { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; padding: 15px 10px; border: 0; border-radius: 12px; background: var(--mic); color: var(--ink); font-family: var(--f); font-size: 1.7rem; font-weight: 800; box-shadow: 0 4px 0 var(--hard); }
@@ -218,7 +218,12 @@ td.nota-cella { font-weight: 700; text-align: left; }
 .riga-pari td { background-color: var(--card2) !important; }
 .riga-dispari td { background-color: transparent !important; }
 .riga-supplemento-titolo td { background-color: #000 !important; color: var(--oro) !important; font-weight: 800; border-bottom: 2px solid var(--oro); }
-.table-wrapper td.imp { font-family: var(--f); font-size: 1.9rem; font-weight: 800; color: var(--oro-txt) !important; }
+td.imp { font-family: var(--f); font-size: 1.9rem; font-weight: 800; color: var(--oro-txt) !important; }
+/* tabelle delle tariffe (hotel e, in futuro, agenzie): destinazione a sinistra, importo a destra */
+#risultatiTariffe td, #risultatiAgenzia td { text-align: left; padding: 12px 10px; font-weight: 700; }
+#risultatiTariffe td.imp, #risultatiAgenzia td.imp { text-align: right; white-space: nowrap; }
+#risultatiTariffe th, #risultatiAgenzia th { text-align: left; }
+#risultatiTariffe th:last-child, #risultatiAgenzia th:last-child { text-align: right; }
 tr.senza-prezzo td { opacity: .4; }
 .suppl { padding: 10px; margin-bottom: 12px; text-align: center; background: var(--card); border: 2px solid var(--line); border-radius: 12px; }
 .suppl-t { color: var(--mut); font-size: .85rem; font-weight: 700; margin-bottom: 4px; }
@@ -318,3 +323,44 @@ header .logo-c { display: none !important; }
 header .logo img { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; }
 header .tit, header small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .marea-scala i { transition: none; } }
+
+/* ---------- scelta a due voci, una sotto l'altra (es. TARIFFE: Hotel / Agenzie) ---------- */
+.sel-sez { display: grid; gap: 10px; margin-bottom: 14px; }
+.sel-sez button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 14px 16px; border: 2px solid var(--line); border-radius: 12px; background: var(--card2); color: var(--txt); text-align: left; font-family: var(--f); font-size: 2rem; font-weight: 800; line-height: 1.05; box-shadow: 0 4px 0 var(--hard); transition: transform .08s ease, box-shadow .08s ease; }
+.sel-sez button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--hard); }
+.sel-sez button small { display: block; margin-top: 2px; font-family: "Barlow", system-ui, sans-serif; font-size: .95rem; font-weight: 600; color: var(--mut); }
+.sel-sez button::after { content: ""; flex: none; width: 28px; height: 28px; border: 3px solid var(--mut); border-radius: 50%; }
+.sel-sez button.attivo { background: var(--sez); border-color: var(--sez); color: var(--ink); }
+.sel-sez button.attivo small { color: var(--ink); opacity: .8; }
+.sel-sez button.attivo::after { border-color: var(--ink); background: radial-gradient(circle, var(--ink) 0 8px, transparent 9px); }
+
+/* ---------- tariffe delle agenzie ---------- */
+.sel-sez[hidden], #tarHotel[hidden], #tarAgenzie[hidden], .tr-riga[hidden], .tr-nessuna[hidden] { display: none; }
+.tr-ag { margin-top: 16px; }
+.tr-intest { margin-bottom: 12px; padding: 12px 14px; border-radius: 12px; background: var(--card2); border-left: 10px solid var(--sez); }
+.tr-intest h4 { margin: 0 0 2px; font-size: 2rem; line-height: 1.05; }
+.tr-intest p { color: var(--mut); font-size: .95rem; font-weight: 600; line-height: 1.4; }
+.tr-avviso { margin-top: 8px; padding: 8px 10px; border: 2px dashed var(--alert); border-radius: 8px; color: var(--alert); font-size: .95rem; font-weight: 700; line-height: 1.3; }
+.tr-conta { margin: -2px 0 10px; color: var(--mut); font-size: .9rem; font-weight: 600; }
+.tr-lista { display: grid; gap: 8px; }
+.tr-riga { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; background: var(--card2); min-width: 0; }
+.tr-n { flex: none; min-width: 2.6rem; text-align: center; font-family: var(--f); font-size: 1.6rem; line-height: 1; font-weight: 800; color: var(--mut); }
+.tr-testo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.tr-da, .tr-a { font-size: 1rem; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+.tr-a::before { content: "\2192\00a0"; color: var(--mut); }
+.tr-x { color: var(--mut); font-size: .85rem; font-weight: 600; }
+.tr-prezzo { flex: none; display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+.tr-p { font-family: var(--f); font-size: 2.2rem; line-height: 1; font-weight: 800; color: var(--oro-txt); }
+.tr-m { color: var(--mut); font-size: .8rem; font-weight: 700; white-space: nowrap; }
+.tr-nessuna { margin-top: 8px; padding: 14px; border: 2px dashed var(--alert); border-radius: 10px; color: var(--alert); font-weight: 700; text-align: center; }
+.tr-blocco { margin-top: 16px; }
+.tr-titolo { margin: 0 0 8px; font-family: var(--f); font-size: 1.6rem; font-weight: 800; }
+.tr-sup { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 6px; padding: 9px 12px; border-radius: 10px; background: var(--card2); font-size: 1rem; font-weight: 600; line-height: 1.3; }
+.tr-sup span small, .tr-sup b small { display: block; color: var(--mut); font-size: .82rem; font-weight: 600; }
+.tr-sup b { flex: none; text-align: right; font-family: var(--f); font-size: 1.6rem; color: var(--oro-txt); white-space: nowrap; }
+.tr-nott { color: var(--mut); }
+.tr-note { margin-top: 16px; }
+.tr-note summary { padding: 14px; border: 2px solid var(--line); border-radius: 10px; background: var(--card2); font-family: var(--f); font-size: 1.3rem; font-weight: 800; text-align: center; cursor: pointer; list-style: none; box-shadow: 0 4px 0 var(--hard); }
+.tr-note summary::-webkit-details-marker { display: none; }
+.tr-note ul { margin: 12px 0 0 20px; color: var(--mut); font-size: .95rem; line-height: 1.5; }
+.tr-note li { margin-bottom: 8px; }

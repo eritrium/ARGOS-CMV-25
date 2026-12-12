@@ -488,9 +488,104 @@ document.addEventListener('DOMContentLoaded', function () {
         servizioCorrente = scelto.servizio || servizioCorrente || 'BOTH';
         mostraServizi();
     }
+    // ===== TARIFFE AGENZIE: interruttore Hotel | Agenzie, un tocco = tariffe =====
+    // Compare solo se esiste il file tariffe_agenzie.json; senza quel file l'app mostra solo gli hotel.
+    const selTariffe = document.getElementById('selTariffe');
+    const tarHotel = document.getElementById('tarHotel');
+    const tarAgenzie = document.getElementById('tarAgenzie');
+    const grigliaAgenzia = document.getElementById('grigliaAgenzia');
+    const filtroAgenzia = document.getElementById('filtroAgenzia');
+    const risultatiAgenzia = document.getElementById('risultatiAgenzia');
+    let datiAgenzie = null, agenziaScelta = null;
+
+    const euro = n => '€ ' + (Number.isInteger(n) ? n : n.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+    const euroOTesto = v => (typeof v === 'number') ? euro(v) : esc(v);
+
+    function mostraAgenzia(scorri) {
+        grigliaAgenzia.querySelectorAll('.hotel-btn').forEach(b => b.classList.toggle('attivo', b.dataset.h === agenziaScelta));
+        const ag = datiAgenzie && datiAgenzie.agenzie.find(a => a.nome === agenziaScelta);
+        if (!ag) { risultatiAgenzia.innerHTML = ''; return; }
+        const l = datiAgenzie.listini[ag.listino], m = ag.maggiorazione || 0;
+        const righe = l.tratte.map(t => {
+            let prezzo = `<span class="tr-p">${euro(t.prezzo)}</span>`;
+            if (m) prezzo += `<span class="tr-m">+${m}% = ${euro(Math.round(t.prezzo * (100 + m)) / 100)}</span>`;
+            else if (t.listino) prezzo += `<span class="tr-m">listino ${euro(t.listino)}</span>`;
+            const extra = [t.pax != null ? 'pax extra ' + euro(t.pax) : '', t.bag != null ? 'bagaglio extra ' + euro(t.bag) : ''].filter(Boolean).join(' · ');
+            return `<div class="tr-riga" data-q="${esc(norm(t.n + ' ' + t.da + ' ' + t.a))}"><span class="tr-n">${esc(t.n)}</span>` +
+                `<div class="tr-testo"><span class="tr-da">${esc(t.da)}</span><span class="tr-a">${esc(t.a)}</span>${extra ? `<span class="tr-x">${esc(extra)}</span>` : ''}</div>` +
+                `<div class="tr-prezzo">${prezzo}</div></div>`;
+        }).join('');
+        let html = `<div class="tr-ag"><div class="tr-intest"><h4>${esc(ag.nome)}</h4>` +
+            `<p>Valido dal ${esc(ag.valido_dal)} al ${esc(ag.valido_al)}${ag.data_documento ? ' · documento del ' + esc(ag.data_documento) : ''}<br>${esc(l.portata)}</p>` +
+            `${ag.avviso ? `<div class="tr-avviso">${esc(ag.avviso)}</div>` : ''}</div>` +
+            `<input type="text" id="filtroTratta" placeholder="Cerca la tratta (es. aeroporto, murano)" autocomplete="off">` +
+            `<div class="tr-conta" id="trConta"></div>` +
+            `<div class="tr-lista" id="trLista">${righe}</div><div class="tr-nessuna" id="trNessuna" hidden>Nessuna tratta trovata.</div>`;
+        if (l.supplementi.length) {
+            html += `<div class="tr-blocco"><h5 class="tr-titolo">Supplementi</h5>` +
+                l.supplementi.map(s => `<div class="tr-sup"><span>${esc(s.testo)}</span><b>${euroOTesto(s.importo)}</b></div>`).join('') + `</div>`;
+        }
+        if (l.oraria.length) {
+            html += `<div class="tr-blocco"><h5 class="tr-titolo">Servizio a disposizione oraria</h5>` +
+                l.oraria.map(o => `<div class="tr-sup"><span>${esc(o.testo)}${o.extra != null ? `<small>+ ${euro(o.extra)} per ogni passeggero in più</small>` : ''}</span>` +
+                    `<b>${euro(o.prezzo)}${o.listino ? `<small>listino ${euro(o.listino)}</small>` : ''}</b></div>`).join('') +
+                (l.notturno ? `<div class="tr-sup tr-nott"><span>${esc(l.notturno)}</span></div>` : '') + `</div>`;
+        }
+        if (l.note.length) {
+            html += `<details class="tr-note"><summary>Note e condizioni</summary><ul>${l.note.map(n => `<li>${esc(n)}</li>`).join('')}</ul></details>`;
+        }
+        risultatiAgenzia.innerHTML = html + `</div>`;
+        const conta = n => { document.getElementById('trConta').textContent = n + ' tratte · prezzo per un motoscafo, fino a 6 passeggeri'; };
+        conta(l.tratte.length);
+        const cerca = document.getElementById('filtroTratta');
+        cerca.addEventListener('input', () => {
+            const q = norm(cerca.value); let n = 0;
+            risultatiAgenzia.querySelectorAll('.tr-riga').forEach(r => { const ok = !q || r.dataset.q.includes(q); r.hidden = !ok; if (ok) n++; });
+            document.getElementById('trNessuna').hidden = n > 0;
+            conta(q ? n + ' di ' + l.tratte.length : l.tratte.length);
+        });
+        if (scorri) risultatiAgenzia.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function agenziaDaVoce(alternative) {
+        if (!datiAgenzie) return;
+        const nomi = datiAgenzie.agenzie.map(a => a.nome);
+        let scelto = alternative[0] || '';
+        for (const a of alternative) { const q = norm(a); if (q && nomi.some(n => norm(n).includes(q))) { scelto = a; break; } }
+        filtroAgenzia.value = norm(scelto);
+        filtroAgenzia.dispatchEvent(new Event('input'));
+        const visibili = Array.from(grigliaAgenzia.querySelectorAll('.hotel-btn')).filter(b => b.style.display !== 'none');
+        if (visibili.length === 1) visibili[0].click();
+    }
+    if (selTariffe && tarAgenzie) {
+        selTariffe.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+            selTariffe.querySelectorAll('button').forEach(x => x.classList.toggle('attivo', x === b));
+            tarHotel.hidden = b.dataset.t !== 'H'; tarAgenzie.hidden = b.dataset.t !== 'A';
+        }));
+        filtroAgenzia.addEventListener('input', () => {
+            const q = norm(filtroAgenzia.value);
+            grigliaAgenzia.querySelectorAll('.hotel-btn').forEach(b => { b.style.display = norm(b.dataset.h).includes(q) ? '' : 'none'; });
+        });
+        fetch('tariffe_agenzie.json', { cache: 'no-store' })
+            .then(r => { if (!r.ok) throw new Error('assente'); return r.json(); })
+            .then(d => {
+                if (!d || !Array.isArray(d.agenzie) || !d.agenzie.length) return;
+                datiAgenzie = d;
+                d.agenzie.forEach(a => {
+                    const b = document.createElement('button');
+                    b.type = 'button'; b.className = 'hotel-btn'; b.textContent = a.nome; b.dataset.h = a.nome;
+                    b.addEventListener('click', () => { agenziaScelta = a.nome; mostraAgenzia(true); });
+                    grigliaAgenzia.appendChild(b);
+                });
+                selTariffe.hidden = false;
+            })
+            .catch(() => { /* senza il file delle agenzie restano solo gli hotel */ });
+    }
+    // ===== FINE TARIFFE AGENZIE =====
+
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     function applicaVoce(per, alternative) {
         if (per === 'servizi') { comandoServizi(alternative); return; }
+        if (per === 'filtroAgenzia') { agenziaDaVoce(alternative); return; }
         if (per === 'filtroMotoscafo') {
             comandoArgos(alternative);
         } else {

@@ -166,6 +166,12 @@
 
     <div class="accordion-section" id="sezioneTariffe">
         <div class="section-box">
+            <div class="sel-sez" id="selTariffe" hidden>
+                <button type="button" data-t="H" class="attivo"><span>Hotel<small>Tariffe per gli hotel</small></span></button>
+                <button type="button" data-t="A"><span>Agenzie<small>Tariffe per le agenzie</small></span></button>
+            </div>
+
+            <div id="tarHotel">
             <select id="hotelSelect">
                 <option value="" disabled selected>-- Seleziona un hotel --</option>
 
@@ -209,6 +215,18 @@
             <div id="grigliaHotel" class="hotel-grid"></div>
 
             <div id="risultatiTariffe"></div>
+            </div>
+
+            <div id="tarAgenzie" hidden>
+                <div class="voce">
+                    <button type="button" class="mic mic-largo" data-per="filtroAgenzia"><span class="mic-t">Tocca e parla</span><i class="mic-barre" aria-hidden="true"><u></u><u></u><u></u><u></u></i></button>
+                    <div class="voce-esempi">Di' ad esempio: <b>«Kompas»</b> · <b>«Target Travel»</b> · <b>«Your Italy»</b></div>
+                    <div class="voce-stato" aria-live="polite" hidden></div>
+                </div>
+                <input type="text" id="filtroAgenzia" placeholder="Cerca l'agenzia (es. tar)" autocomplete="off">
+                <div id="grigliaAgenzia" class="hotel-grid"></div>
+                <div id="risultatiAgenzia"></div>
+            </div>
         </div>
     </div>
 
